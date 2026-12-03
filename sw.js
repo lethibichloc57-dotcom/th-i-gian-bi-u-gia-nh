@@ -1,5 +1,5 @@
 /* Service Worker - Thời Gian Biểu Gia Đình Pro (Offline PWA) */
-const CACHE_NAME = 'tgb-giadinh-pro-v1.0';
+const CACHE_NAME = 'tgb-giadinh-pro-v1.2';
 const CORE_ASSETS = [
   './',
   './index.html',
