@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fa" id="metaThemeColor">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default" id="metaStatusBar">
+<meta name="apple-mobile-web-app-title" content="Gia Đình Pro">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>Thời Gian Biểu Gia Đình – Mẹ &amp; Hai Con</title>
+<style>
+:root {
+  --bg:#f4f6fa;
+  --surface:#ffffff;
+  --surface-2:#f0f3f8;
+  --glass:rgba(255,255,255,0.86);
+  --ink:#1b2432;
+  --muted:#64748b;
+  --line:rgba(15,23,42,0.08);
+  --line-strong:rgba(15,23,42,0.14);
+  --shadow-sm:0 1px 3px rgba(15,23,42,0.05);
+  --shadow-md:0 10px 28px rgba(15,23,42,0.07),0 1px 3px rgba(15,23,42,0.04);
+
+  /* Quy ước màu chuẩn theo file PDF Thời gian biểu gia đình */
+  --c-me:#0a7aff;
+  --c-me-soft:rgba(10,122,255,0.11);
+  --c-me-border:rgba(10,122,255,0.28);
+
+  --c-lon:#7c3aed;
+  --c-lon-soft:rgba(124,58,237,0.11);
+  --c-lon-border:rgba(124,58,237,0.28);
+
+  --c-nho:#16a34a;
+  --c-nho-soft:rgba(22,163,74,0.12);
+  --c-nho-border:rgba(22,163,74,0.30);
+
+  --c-gd:#d97706;
+  --c-gd-soft:rgba(245,158,11,0.14);
+  --c-gd-border:rgba(245,158,11,0.35);
+
+  --c-danger:#dc2626;
+  --c-danger-soft:rgba(220,38,38,0.11);
+
+  --radius-xl:22px;
+  --radius-lg:16px;
+  --radius-md:12px;
+  --font-scale:1;
+}
+
+html[data-theme="dark"] {
+  --bg:#090b10;
+  --surface:#14171f;
+  --surface-2:#1d222d;
+  --glass:rgba(20,23,31,0.86);
+  --ink:#f1f5f9;
+  --muted:#94a3b8;
+  --line:rgba(255,255,255,0.09);
+  --line-strong:rgba(255,255,255,0.16);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:0 12px 32px rgba(0,0,0,0.55);
+
+  --c-me:#3898ff;
+  --c-me-soft:rgba(56,152,255,0.18);
+  --c-lon:#a78bfa;
+  --c-lon-soft:rgba(167,139,250,0.18);
+  --c-nho:#34d399;
+  --c-nho-soft:rgba(52,211,153,0.18);
+  --c-gd:#fbbf24;
+  --c-gd-soft:rgba(251,191,36,0.18);
+  --c-danger:#f87171;
+  --c-danger-soft:rgba(248,113,113,0.18);
+}
+
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html {
+  background:var(--bg);
+  font-size:calc(16px * var(--font-scale));
+  -webkit-text-size-adjust:100%;
+  scroll-behavior:smooth;
+}
+body {
+  margin:0 auto;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.45;
+  padding-top:max(10px, env(safe-area-inset-top));
+  padding-left:max(12px, env(safe-area-inset-left));
+  padding-right:max(12px, env(safe-area-inset-right));
+  padding-bottom:calc(40px + env(safe-area-inset-bottom));
+  max-width:1180px;
+  transition:max-width .2s ease;
+}
+body.frame-tablet { max-width:860px; }
+body.frame-phone { max-width:440px; }
+
+button, input, select, textarea { font-family:inherit; color:inherit; }
+button { cursor:pointer; touch-action:manipulation; transition:all .15s ease; }
+button:active { transform:scale(0.98); }
+.hidden { display:none !important; }
+
+/* --- Top Header Card (iPad Dashboard + Apple Pro) --- */
+.top-shell {
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid var(--line);
+  border-radius:var(--radius-xl);
+  padding:14px 16px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow-md);
+  display:grid;
+  gap:11px;
+}
+.top-row-1 {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.profile-id {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-width:0;
+}
+.avatar {
+  width:46px; height:46px;
+  border-radius:15px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+  color:#fff;
+  flex:0 0 auto;
+  background:linear-gradient(135deg,#0a7aff,#1d4ed8);
+  box-shadow:0 4px 14px rgba(10,122,255,0.28);
+}
+.avatar.p-all { background:linear-gradient(135deg,#0a7aff,#7c3aed,#16a34a); }
+.avatar.p-me { background:linear-gradient(135deg,#0a7aff,#1d4ed8); }
+.avatar.p-lon { background:linear-gradient(135deg,#8b5cf6,#6d28d9); }
+.avatar.p-nho { background:linear-gradient(135deg,#22c55e,#15803d); }
+
+.profile-text h1 {
+  margin:0;
+  font-size:1.18rem;
+  font-weight:750;
+  letter-spacing:-0.02em;
+  line-height:1.2;
+}
+.profile-sub {
+  font-size:0.8rem;
+  color:var(--muted);
+  font-weight:500;
+  margin-top:2px;
+}
+
+.top-status-group {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.pill-status {
+  display:inline-flex; align-items:center; gap:5px;
+  padding:5px 11px;
+  border-radius:999px;
+  font-size:0.76rem; font-weight:650;
+  background:var(--c-nho-soft);
+  color:var(--c-nho);
+  border:1px solid var(--c-nho-border);
+}
+.pill-status.offline {
+  background:var(--c-gd-soft);
+  color:var(--c-gd);
+  border-color:var(--c-gd-border);
+}
+.inbox-btn {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:6px 12px;
+  border-radius:999px;
+  border:1px solid var(--line-strong);
+  background:var(--surface-2);
+  font-size:0.8rem; font-weight:650;
+}
+.inbox-btn:hover { border-color:var(--c-me); color:var(--c-me); }
+.badge-count {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:20px; height:20px; padding:0 6px;
+  border-radius:999px;
+  background:#f97316; color:#fff;
+  font-size:0.72rem; font-weight:800;
+}
+.badge-count.zero { background:var(--muted); opacity:.5; }
+
+.top-row-2 {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.profile-pills {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.prof-pill {
+  min-height:36px;
+  padding:5px 13px;
+  border-radius:999px;
+  border:1px solid var(--line-strong);
+  background:var(--surface-2);
+  font-size:0.84rem;
+  font-weight:650;
+  display:inline-flex; align-items:center; gap:6px;
+}
+.prof-pill.active[data-p="all"] { background:var(--ink); color:var(--surface); border-color:var(--ink); }
+.prof-pill.active[data-p="me"] { background:var(--c-me); color:#fff; border-color:var(--c-me); box-shadow:0 3px 10px rgba(10,122,255,0.28); }
+.prof-pill.active[data-p="conLon"] { background:var(--c-lon); color:#fff; border-color:var(--c-lon); box-shadow:0 3px 10px rgba(124,58,237,0.28); }
+.prof-pill.active[data-p="conNho"] { background:var(--c-nho); color:#fff; border-color:var(--c-nho); box-shadow:0 3px 10px rgba(22,163,74,0.28); }
+
+.mini-controls {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.ctrl-group {
+  display:inline-flex;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:2px;
+  gap:2px;
+}
+.ctrl-group button {
+  border:0;
+  background:transparent;
+  padding:4px 9px;
+  border-radius:999px;
+  font-size:0.75rem;
+  font-weight:650;
+  color:var(--muted);
+}
+.ctrl-group button.active {
+  background:var(--surface);
+  color:var(--ink);
+  box-shadow:0 1px 4px rgba(0,0,0,0.1);
+}
+.icon-pill {
+  min-width:34px; height:32px;
+  border-radius:999px;
+  border:1px solid var(--line-strong);
+  background:var(--surface-2);
+  font-size:0.86rem;
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:0 9px;
+}
+
+/* --- 4 Main Navigation Tabs --- */
+.main-tabs {
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+  gap:8px;
+  margin-bottom:14px;
+}
+.tab-btn {
+  min-height:46px;
+  padding:9px 8px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--muted);
+  font-size:0.9rem;
+  font-weight:700;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  box-shadow:var(--shadow-sm);
+}
+.tab-btn.active {
+  background:var(--surface);
+  color:var(--c-me);
+  border-color:var(--c-me-border);
+  box-shadow:0 4px 16px rgba(10,122,255,0.14);
+  outline:2px solid var(--c-me-soft);
+}
+.tab-ratio {
+  font-size:0.74rem;
+  padding:2px 7px;
+  border-radius:999px;
+  background:var(--surface-2);
+  color:var(--muted);
+  font-weight:750;
+}
+.tab-btn.active .tab-ratio {
+  background:var(--c-me-soft);
+  color:var(--c-me);
+}
+@media(max-width:560px) {
+  .main-tabs { gap:5px; }
+  .tab-btn { font-size:0.78rem; padding:8px 4px; flex-direction:column; gap:2px; min-height:52px; }
+}
+
+/* --- Cards & Grids --- */
+.card {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius-xl);
+  padding:16px 18px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow-md);
+}
+.card-title {
+  margin:0 0 12px;
+  font-size:1.02rem;
+  font-weight:750;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+/* --- Live Now Banner & Support Alert --- */
+.live-banner {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:12px;
+  padding:13px 16px;
+  border-radius:var(--radius-lg);
+  background:linear-gradient(135deg, rgba(10,122,255,0.11), rgba(124,58,237,0.08));
+  border:1px solid var(--c-me-border);
+  margin-bottom:12px;
+}
+.live-dot {
+  display:inline-block; width:8px; height:8px; border-radius:999px;
+  background:#16a34a; margin-right:6px;
+  box-shadow:0 0 0 4px rgba(22,163,74,0.22);
+}
+.live-kicker { font-size:0.74rem; font-weight:750; text-transform:uppercase; letter-spacing:.05em; color:var(--c-me); }
+.live-now-text { font-size:0.98rem; font-weight:750; margin-top:2px; }
+.live-next-text { font-size:0.8rem; color:var(--muted); margin-top:2px; }
+
+.support-alert {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  padding:11px 14px;
+  border-radius:var(--radius-md);
+  background:var(--c-danger-soft);
+  border:1px solid rgba(220,38,38,0.28);
+  color:var(--c-danger);
+  font-size:0.86rem;
+  font-weight:650;
+  margin-bottom:12px;
+}
+
+/* --- Date Nav + Today Summary --- */
+.date-bar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:12px;
+}
+.date-nav-group {
+  display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+}
+.btn-soft {
+  min-height:36px;
+  padding:6px 12px;
+  border-radius:10px;
+  border:1px solid var(--line-strong);
+  background:var(--surface-2);
+  font-size:0.82rem;
+  font-weight:650;
+  display:inline-flex; align-items:center; gap:5px;
+}
+.btn-soft:hover { border-color:var(--c-me); color:var(--c-me); }
+.btn-primary {
+  min-height:38px;
+  padding:7px 14px;
+  border-radius:11px;
+  border:0;
+  background:var(--c-me);
+  color:#fff;
+  font-size:0.84rem;
+  font-weight:700;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+}
+.btn-primary:hover { filter:brightness(1.06); }
+.date-picker-input {
+  min-height:36px;
+  padding:5px 10px;
+  border-radius:10px;
+  border:1px solid var(--line-strong);
+  background:var(--surface-2);
+  font-size:16px;
+  font-weight:700;
+}
+
+.today-prog-box {
+  background:var(--surface-2);
+  border-radius:var(--radius-lg);
+  padding:13px 15px;
+  margin-bottom:14px;
+}
+.today-prog-head {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  margin-bottom:8px;
+}
+.star-pill {
+  display:inline-flex; align-items:center; gap:5px;
+  padding:4px 11px;
+  border-radius:999px;
+  font-size:0.78rem; font-weight:750;
+  background:var(--c-gd-soft);
+  color:var(--c-gd);
+  border:1px solid var(--c-gd-border);
+}
+.star-pill.earned {
+  background:#16a34a; color:#fff; border-color:#16a34a;
+}
+.bar-track {
+  height:10px;
+  border-radius:999px;
+  background:var(--line-strong);
+  overflow:hidden;
+}
+.bar-fill {
+  height:100%;
+  border-radius:999px;
+  background:var(--c-me);
+  width:0%;
+  transition:width .28s ease, background .25s ease;
+}
+.bar-fill.high { background:#16a34a; }
+.bar-fill.zero { background:transparent; }
+
+.family-mini-grid {
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:8px;
+  margin-top:11px;
+}
+@media(max-width:520px) { .family-mini-grid { grid-template-columns:1fr; } }
+.fam-mini-card {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:9px 11px;
+  cursor:pointer;
+  text-align:left;
+}
+.fam-mini-card:hover { border-color:var(--c-me); }
+.fam-mini-top { display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; font-weight:700; margin-bottom:5px; }
+
+/* --- Period Checklist Groups --- */
+.period-head {
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:0.82rem; font-weight:750;
+  text-transform:uppercase; letter-spacing:.05em;
+  color:var(--muted);
+  margin:14px 2px 8px;
+}
+.task-list { display:grid; gap:7px; }
+.task-item {
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:11px;
+  padding:10px 12px;
+  border-radius:13px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-left:4px solid var(--c-gd);
+  cursor:pointer;
+  transition:background .15s ease, opacity .15s ease;
+}
+.task-item.cat-me { border-left-color:var(--c-me); }
+.task-item.cat-conLon { border-left-color:var(--c-lon); }
+.task-item.cat-conNho { border-left-color:var(--c-nho); }
+.task-item.cat-giaDinh { border-left-color:var(--c-gd); }
+.task-item.is-now {
+  background:var(--c-me-soft);
+  border-color:var(--c-me-border);
+}
+.task-item.done { opacity:.62; }
+.task-item.done .task-title { text-decoration:line-through; }
+
+.check-circle {
+  width:26px; height:26px;
+  border-radius:999px;
+  border:2px solid var(--line-strong);
+  background:var(--surface);
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.9rem; font-weight:800; color:#fff;
+  flex:0 0 auto;
+}
+.task-item.done .check-circle {
+  background:#16a34a; border-color:#16a34a;
+}
+.task-body { min-width:0; }
+.task-meta-line {
+  display:flex; align-items:center; flex-wrap:wrap; gap:6px;
+  margin-bottom:2px;
+}
+.time-chip {
+  font-size:0.74rem; font-weight:750;
+  padding:1px 7px; border-radius:6px;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+.cat-tag {
+  font-size:0.7rem; font-weight:700;
+  padding:1px 7px; border-radius:999px;
+}
+.cat-tag.cat-me { background:var(--c-me-soft); color:var(--c-me); }
+.cat-tag.cat-conLon { background:var(--c-lon-soft); color:var(--c-lon); }
+.cat-tag.cat-conNho { background:var(--c-nho-soft); color:var(--c-nho); }
+.cat-tag.cat-giaDinh { background:var(--c-gd-soft); color:var(--c-gd); }
+.support-tag {
+  font-size:0.7rem; font-weight:800;
+  padding:1px 7px; border-radius:999px;
+  background:var(--c-danger-soft); color:var(--c-danger);
+}
+.now-tag {
+  font-size:0.68rem; font-weight:800;
+  padding:1px 7px; border-radius:999px;
+  background:var(--c-me); color:#fff;
+}
+.task-title {
+  font-size:0.92rem;
+  font-weight:650;
+  color:var(--ink);
+  word-break:break-word;
+}
+.del-extra-btn {
+  border:0; background:transparent; color:var(--muted);
+  font-size:1rem; padding:4px 6px; border-radius:8px;
+}
+.del-extra-btn:hover { background:var(--c-danger-soft); color:var(--c-danger); }
+
+.note-grid {
+  display:grid;
+  grid-template-columns:180px 1fr;
+  gap:10px;
+  margin-top:8px;
+}
+@media(max-width:560px) { .note-grid { grid-template-columns:1fr; } }
+.field-input {
+  width:100%;
+  min-height:42px;
+  padding:9px 12px;
+  border-radius:11px;
+  border:1px solid var(--line-strong);
+  background:var(--surface-2);
+  font-size:16px;
+}
+
+/* --- Tab 2: Weekly Color-Coded Family Timetable --- */
+.legend-bar {
+  display:flex; flex-wrap:wrap; gap:7px; margin-bottom:10px;
+}
+.legend-pill {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:5px 11px; border-radius:999px;
+  font-size:0.78rem; font-weight:700;
+  border:1px solid var(--line-strong);
+  background:var(--surface-2);
+  cursor:pointer;
+}
+.legend-pill.active { outline:2px solid var(--c-me); }
+.dot { width:10px; height:10px; border-radius:999px; display:inline-block; }
+.table-wrap {
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  border-radius:14px;
+  border:1px solid var(--line-strong);
+}
+.week-table {
+  width:100%;
+  min-width:860px;
+  border-collapse:collapse;
+  font-size:0.8rem;
+}
+.week-table th, .week-table td {
+  border:1px solid var(--line);
+  padding:7px 7px;
+  vertical-align:middle;
+  text-align:center;
+}
+.week-table th {
+  background:var(--surface-2);
+  font-weight:750;
+  position:sticky; top:0; z-index:2;
+}
+.week-table th.col-today {
+  background:var(--c-me);
+  color:#fff;
+}
+.week-table td.time-col {
+  font-weight:750;
+  white-space:nowrap;
+  background:var(--surface-2);
+  position:sticky; left:0; z-index:1;
+}
+.week-table td.cell-me { background:var(--c-me-soft); }
+.week-table td.cell-conLon { background:var(--c-lon-soft); }
+.week-table td.cell-conNho { background:var(--c-nho-soft); }
+.week-table td.cell-giaDinh { background:var(--c-gd-soft); }
+.week-table td.cell-dim { opacity:.22; }
+.week-table td.cell-support {
+  box-shadow:inset 0 0 0 2px var(--c-danger);
+  font-weight:750;
+}
+.week-table td.cell-clickable { cursor:pointer; }
+.week-table td.cell-clickable:hover { filter:brightness(0.95); }
+
+/* --- Tab 3: Achievements (2-Column iPad Layout) --- */
+.ach-grid {
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:14px;
+}
+@media(max-width:780px) { .ach-grid { grid-template-columns:1fr; } }
+body.frame-phone .ach-grid { grid-template-columns:1fr; }
+
+.week-prog-list { display:grid; gap:12px; margin-top:6px; }
+.wp-row {
+  cursor:pointer;
+  padding:6px 8px;
+  border-radius:11px;
+  transition:background .15s;
+}
+.wp-row:hover { background:var(--surface-2); }
+.wp-top {
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:0.86rem; font-weight:700; margin-bottom:6px;
+}
+.wp-val { font-variant-numeric:tabular-nums; color:var(--ink); }
+
+.cal-head {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  margin-bottom:12px;
+}
+.cal-month-nav {
+  display:flex; align-items:center; gap:8px;
+  font-size:1rem; font-weight:750;
+}
+.cal-month-nav button {
+  width:32px; height:32px; border-radius:999px;
+  border:1px solid var(--line-strong); background:var(--surface-2);
+  font-weight:800;
+}
+.cal-dow {
+  display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:6px;
+  text-align:center; font-size:0.72rem; font-weight:700; color:var(--muted);
+  margin-bottom:6px;
+}
+.cal-grid {
+  display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:6px;
+}
+.cal-cell {
+  aspect-ratio:1.25 / 1;
+  min-height:42px;
+  border-radius:11px;
+  border:1.5px solid transparent;
+  background:var(--surface-2);
+  color:var(--ink);
+  font-size:0.82rem;
+  font-weight:700;
+  display:flex; align-items:center; justify-content:center; gap:2px;
+  cursor:pointer;
+}
+.cal-cell.empty { background:transparent; cursor:default; pointer-events:none; }
+.cal-cell.has-progress { background:var(--c-me-soft); color:var(--c-me); }
+.cal-cell.star-day {
+  background:#16a34a;
+  color:#fff;
+  box-shadow:0 3px 10px rgba(22,163,74,0.28);
+}
+.cal-cell.is-today {
+  border-color:var(--c-me);
+  box-shadow:0 0 0 2px var(--c-me-soft);
+}
+.cal-tip {
+  margin-top:12px;
+  font-size:0.8rem;
+  color:var(--muted);
+  line-height:1.45;
+}
+
+.compare-grid {
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:10px;
+}
+@media(max-width:620px) { .compare-grid { grid-template-columns:1fr; } }
+.cmp-card {
+  background:var(--surface-2);
+  border-radius:14px;
+  padding:13px 14px;
+  border:1px solid var(--line);
+}
+
+/* --- Tab 4: Parent Admin (PIN Locked) --- */
+.pin-box {
+  max-width:360px;
+  margin:14px auto;
+  text-align:center;
+  padding:20px;
+  border-radius:18px;
+  background:var(--surface-2);
+  border:1px solid var(--line-strong);
+}
+.pin-input {
+  width:180px;
+  text-align:center;
+  font-size:1.4rem;
+  letter-spacing:0.35em;
+  padding:10px;
+  border-radius:12px;
+  border:1px solid var(--line-strong);
+  background:var(--surface);
+  margin:10px auto;
+  display:block;
+}
+.admin-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  gap:12px;
+}
+.admin-subcard {
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:13px;
+  display:grid;
+  gap:8px;
+}
+.admin-subcard label { font-size:0.78rem; font-weight:700; color:var(--muted); display:grid; gap:4px; }
+
+/* --- Modal & Toast --- */
+.modal-backdrop {
+  position:fixed; inset:0; z-index:999;
+  background:rgba(0,0,0,0.52);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+  display:flex; align-items:center; justify-content:center;
+  padding:16px;
+}
+.modal-card {
+  width:min(100%, 560px);
+  max-height:86dvh;
+  overflow-y:auto;
+  background:var(--surface);
+  border:1px solid var(--line-strong);
+  border-radius:20px;
+  padding:18px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.35);
+}
+.modal-head {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  margin-bottom:12px;
+}
+.modal-head h3 { margin:0; font-size:1.05rem; }
+.msg-item {
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 12px;
+  margin-bottom:8px;
+}
+.msg-item.unread { border-left:4px solid var(--c-me); }
+
+#toast {
+  position:fixed;
+  left:50%; transform:translateX(-50%);
+  bottom:calc(18px + env(safe-area-inset-bottom));
+  z-index:1200;
+  background:rgba(15,23,42,0.92);
+  color:#fff;
+  padding:10px 18px;
+  border-radius:999px;
+  font-size:0.84rem;
+  font-weight:650;
+  display:none;
+  max-width:92vw;
+  text-align:center;
+  box-shadow:0 8px 24px rgba(0,0,0,0.28);
+}
+
+.ios-hint {
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 14px;
+  border-radius:14px;
+  background:var(--surface);
+  border:1px solid var(--c-me-border);
+  margin-bottom:12px;
+  font-size:0.82rem;
+}
+</style>
+</head>
+<body>
+
+<header class="top-shell">
+  <div class="top-row-1">
+    <div class="profile-id">
+      <div id="activeAvatar" class="avatar p-all">👨‍👩‍👧‍👦</div>
+      <div class="profile-text">
+        <h1 id="activeTitle">Gia đình – Mẹ &amp; Hai Con</h1>
+        <div id="activeSub" class="profile-sub">Thời gian biểu &amp; Tiến độ hàng ngày</div>
+      </div>
+    </div>
+    <div class="top-status-group">
+      <span id="saveBadge" class="pill-status">✓ Đã lưu</span>
+      <button type="button" id="inboxBtn" class="inbox-btn">📬 Hộp thư <span id="inboxCount" class="badge-count">0</span></button>
+      <button type="button" id="refreshBtn" class="icon-pill" title="Cập nhật lại trạng thái hiện tại" aria-label="Tải lại">↻</button>
+      <button type="button" id="themeBtn" class="icon-pill" title="Đổi chế độ Sáng / Tối" aria-label="Sáng / Tối">🌙</button>
+    </div>
+  </div>
+
+  <div class="top-row-2">
+    <div class="profile-pills" role="group" aria-label="Chọn hồ sơ">
+      <button type="button" class="prof-pill active" data-p="all">👨‍👩‍👧‍👦 Cả nhà</button>
+      <button type="button" class="prof-pill" data-p="me">💙 <span data-pname="me">Mẹ</span></button>
+      <button type="button" class="prof-pill" data-p="conLon">💜 <span data-pname="conLon">Con lớn</span></button>
+      <button type="button" class="prof-pill" data-p="conNho">💚 <span data-pname="conNho">Con nhỏ</span></button>
+    </div>
+    <div class="mini-controls">
+      <div class="ctrl-group" role="group" aria-label="Khung hiển thị">
+        <button type="button" data-frame="full" class="active">Full</button>
+        <button type="button" data-frame="tablet">Tablet</button>
+        <button type="button" data-frame="phone">ĐT</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Cỡ chữ">
+        <button type="button" data-font="0.9">A-</button>
+        <button type="button" data-font="1" class="active">Vừa</button>
+        <button type="button" data-font="1.12">A+</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="iosHint" class="ios-hint hidden">
+  <div><strong>📱 Cài lên màn hình chính iPhone/iPad:</strong> Chạm <strong>Chia sẻ (↑)</strong> trên Safari → <strong>Thêm vào MH chính</strong> để dùng toàn màn hình &amp; ngoại tuyến.</div>
+  <button type="button" id="iosHintClose" class="btn-soft">Đã hiểu</button>
+</div>
+
+<nav class="main-tabs" role="tablist" aria-label="Chức năng chính">
+  <button type="button" class="tab-btn active" data-tab="today">⚡ Bắt đầu</button>
+  <button type="button" class="tab-btn" data-tab="week">🗓️ Lịch tuần <span id="tabRatioBadge" class="tab-ratio">0/0</span></button>
+  <button type="button" class="tab-btn" data-tab="achieve">🏆 Thành tích</button>
+  <button type="button" class="tab-btn" data-tab="admin">🔒 Ba Mẹ</button>
+</nav>
+
+<!-- TAB 1: HÔM NAY (BẮT ĐẦU) -->
+<section id="tab-today">
+  <div id="liveBanner" class="live-banner">
+    <div>
+      <div class="live-kicker"><span class="live-dot"></span><span id="liveClock">Đang cập nhật giờ…</span></div>
+      <div id="liveNowTitle" class="live-now-text">Đang tải lịch hiện tại…</div>
+      <div id="liveNextTitle" class="live-next-text"></div>
+    </div>
+    <button type="button" id="btnJumpNow" class="btn-soft">Tới việc này ↓</button>
+  </div>
+
+  <div id="supportBanner" class="support-alert hidden"></div>
+
+  <div class="card">
+    <div class="date-bar">
+      <div class="date-nav-group">
+        <button type="button" id="prevDayBtn" class="btn-soft">‹ Hôm qua</button>
+        <input type="date" id="datePicker" class="date-picker-input" aria-label="Chọn ngày">
+        <button type="button" id="nextDayBtn" class="btn-soft">Ngày mai ›</button>
+        <button type="button" id="goTodayBtn" class="btn-soft">Hôm nay</button>
+      </div>
+      <div id="selectedDayLabel" style="font-weight:750;font-size:0.92rem;color:var(--c-me)"></div>
+    </div>
+
+    <div class="today-prog-box">
+      <div class="today-prog-head">
+        <div>
+          <strong id="todayProgTitle" style="font-size:0.98rem">Tiến độ hôm nay: 0/0 (0%)</strong>
+          <div id="todayProgSub" style="font-size:0.78rem;color:var(--muted)"></div>
+        </div>
+        <span id="todayStarPill" class="star-pill">⭐ Chưa đạt sao</span>
+      </div>
+      <div class="bar-track"><div id="todayBarFill" class="bar-fill"></div></div>
+      <div id="familyMiniStrip" class="family-mini-grid hidden"></div>
+    </div>
+
+    <div id="checklistContainer"></div>
+
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button type="button" id="openAddExtraBtn" class="btn-soft">+ Thêm việc phát sinh ngày này</button>
+      <button type="button" id="markAllDoneBtn" class="btn-soft">✓ Tích xong hết hôm nay</button>
+    </div>
+
+    <div id="addExtraBox" class="hidden" style="margin-top:10px;padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line-strong);display:grid;gap:8px">
+      <div style="font-weight:750;font-size:0.86rem">Thêm công việc đột xuất cho ngày đang chọn</div>
+      <div style="display:grid;grid-template-columns:130px 1fr 140px;gap:8px">
+        <input type="text" id="extraTime" class="field-input" placeholder="VD: 18:00" value="18:00">
+        <input type="text" id="extraTitle" class="field-input" placeholder="Nhập nội dung công việc / bài tập…">
+        <select id="extraMember" class="field-input">
+          <option value="me">Mẹ</option>
+          <option value="conLon">Con lớn</option>
+          <option value="conNho">Con nhỏ</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button type="button" id="saveExtraBtn" class="btn-primary">Lưu việc này</button>
+        <button type="button" id="cancelExtraBtn" class="btn-soft">Hủy</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>📝 Ghi chú &amp; Điểm kiểm tra trong ngày</span><span id="noteWhoBadge" style="font-size:0.78rem;color:var(--muted)"></span></div>
+    <div class="note-grid">
+      <input type="text" id="dailyScoreInput" class="field-input" placeholder="Điểm kiểm tra (VD: 9.5)">
+      <input type="text" id="dailyNoteInput" class="field-input" placeholder="Nhận xét / ghi chú việc đã làm trong ngày…">
+    </div>
+  </div>
+</section>
+
+<!-- TAB 2: LỊCH TUẦN -->
+<section id="tab-week" class="hidden">
+  <div class="card">
+    <div class="card-title">
+      <span>🗓️ Thời gian biểu gia đình (Thứ 2 – Chủ nhật)</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" id="exportWeekPngBtn" class="btn-primary">🖼️ Xuất ảnh PNG</button>
+        <button type="button" id="exportPickupIcsBtn" class="btn-soft">📆 Nhắc đưa đón (.ics)</button>
+      </div>
+    </div>
+    <div class="legend-bar" id="weekFilterBar">
+      <button type="button" class="legend-pill active" data-wf="all">Tất cả</button>
+      <button type="button" class="legend-pill" data-wf="me"><span class="dot" style="background:var(--c-me)"></span> <span data-pname="me">Mẹ</span></button>
+      <button type="button" class="legend-pill" data-wf="conLon"><span class="dot" style="background:var(--c-lon)"></span> <span data-pname="conLon">Con lớn</span></button>
+      <button type="button" class="legend-pill" data-wf="conNho"><span class="dot" style="background:var(--c-nho)"></span> <span data-pname="conNho">Con nhỏ</span></button>
+      <button type="button" class="legend-pill" data-wf="giaDinh"><span class="dot" style="background:var(--c-gd)"></span> Gia đình / Đưa đón</button>
+    </div>
+    <div class="table-wrap">
+      <table class="week-table" id="familyWeekTable"></table>
+    </div>
+    <p class="cal-tip">💡 Chạm vào cột bất kỳ để chuyển thẳng sang ngày tương ứng và đánh dấu tiến độ. Các khung giờ viền đỏ là mốc <strong>cần hỗ trợ đưa đón</strong> (Thứ 3 – 16:20 &amp; Thứ 6 – 17:15).</p>
+  </div>
+</section>
+
+<!-- TAB 3: THÀNH TÍCH (BỐ CỤC 2 CỘT IPAD) -->
+<section id="tab-achieve" class="hidden">
+  <div class="ach-grid">
+    <div class="card" style="margin-bottom:0">
+      <div class="card-title">
+        <span>📊 Tiến độ từng ngày trong tuần</span>
+        <div style="display:flex;align-items:center;gap:5px">
+          <button type="button" id="achPrevWeek" class="btn-soft" style="padding:4px 9px">‹</button>
+          <span id="achWeekLabel" style="font-size:0.78rem;color:var(--muted)">Tuần này</span>
+          <button type="button" id="achNextWeek" class="btn-soft" style="padding:4px 9px">›</button>
+        </div>
+      </div>
+      <div id="weekProgressBars" class="week-prog-list"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:0">
+      <div class="cal-head">
+        <div class="cal-month-nav">
+          <button type="button" id="calPrevMonth" aria-label="Tháng trước">◀</button>
+          <span id="calMonthTitle">🌟 Tháng 12/2026</span>
+          <button type="button" id="calNextMonth" aria-label="Tháng sau">▶</button>
+        </div>
+        <span id="calMonthStars" class="star-pill">0 sao ⭐</span>
+      </div>
+      <div class="cal-dow"><div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div>CN</div></div>
+      <div id="starCalGrid" class="cal-grid"></div>
+      <div class="cal-tip" id="starCalTip">💡 Bấm vào từng ngày để xem chi tiết việc đã làm &amp; điểm kiểm tra (≥80% = 1 sao ⭐).</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="card-title"><span>👨‍👩‍👧‍👦 Tổng kết thi đua tuần này của cả nhà</span></div>
+    <div id="familyCompareGrid" class="compare-grid"></div>
+  </div>
+</section>
+
+<!-- TAB 4: BA MẸ (QUẢN LÝ CÓ KHÓA PIN) -->
+<section id="tab-admin" class="hidden">
+  <div id="adminLockBox" class="card">
+    <div class="pin-box">
+      <div style="font-size:2rem">🔒</div>
+      <h3 style="margin:6px 0 4px">Khu vực quản lý của Ba Mẹ</h3>
+      <div style="font-size:0.82rem;color:var(--muted)">Nhập mã PIN 4 số để chỉnh sửa hồ sơ, lịch mẫu và sao lưu dữ liệu (mặc định: <strong>1234</strong>)</div>
+      <input type="password" id="pinInput" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••">
+      <button type="button" id="pinUnlockBtn" class="btn-primary" style="width:100%">Mở khóa quản lý</button>
+    </div>
+  </div>
+
+  <div id="adminContent" class="hidden">
+    <div class="card">
+      <div class="card-title">
+        <span>👤 Hồ sơ thành viên &amp; Mốc thưởng sao</span>
+        <button type="button" id="adminLockNowBtn" class="btn-soft">🔒 Khóa lại</button>
+      </div>
+      <div class="admin-grid">
+        <div class="admin-subcard">
+          <strong>💙 Hồ sơ Mẹ</strong>
+          <label>Tên hiển thị<input type="text" id="cfgMeName" class="field-input"></label>
+          <label>Mô tả / vai trò<input type="text" id="cfgMeSub" class="field-input"></label>
+        </div>
+        <div class="admin-subcard">
+          <strong>💜 Hồ sơ Con lớn</strong>
+          <label>Tên hiển thị<input type="text" id="cfgLonName" class="field-input"></label>
+          <label>Lớp / năm học<input type="text" id="cfgLonSub" class="field-input"></label>
+        </div>
+        <div class="admin-subcard">
+          <strong>💚 Hồ sơ Con nhỏ</strong>
+          <label>Tên hiển thị<input type="text" id="cfgNhoName" class="field-input"></label>
+          <label>Lớp / năm học<input type="text" id="cfgNhoSub" class="field-input"></label>
+        </div>
+      </div>
+      <div class="admin-grid" style="margin-top:12px">
+        <div class="admin-subcard">
+          <label>Ngưỡng đạt 1 sao ⭐ trong ngày (%)<input type="number" id="cfgStarPct" class="field-input" min="50" max="100" step="5"></label>
+        </div>
+        <div class="admin-subcard">
+          <label>Đổi mã PIN Ba Mẹ (4 số)<input type="text" id="cfgPin" class="field-input" maxlength="4" inputmode="numeric"></label>
+        </div>
+      </div>
+      <div style="margin-top:12px"><button type="button" id="saveProfileCfgBtn" class="btn-primary">✓ Lưu cài đặt hồ sơ</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>💌 Gửi lời nhắn / Khen thưởng vào Hộp thư</span></div>
+      <div style="display:grid;grid-template-columns:160px 1fr auto;gap:8px;align-items:center">
+        <select id="msgTarget" class="field-input">
+          <option value="all">Cả nhà</option>
+          <option value="conLon">Con lớn</option>
+          <option value="conNho">Con nhỏ</option>
+          <option value="me">Nhắc Mẹ</option>
+        </select>
+        <input type="text" id="msgText" class="field-input" placeholder="VD: Hôm nay hai con tự giác học rất ngoan! Cuối tuần đi ăn kem nhé ⭐">
+        <button type="button" id="sendMsgBtn" class="btn-primary">Gửi</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>⚙️ Tùy chỉnh khung giờ mẫu theo từng thứ</span>
+        <button type="button" id="resetDefaultSchedBtn" class="btn-soft" style="color:var(--c-danger)">↺ Khôi phục bản PDF gốc</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <select id="editMemberSel" class="field-input" style="width:auto">
+          <option value="me">Mẹ</option>
+          <option value="conLon">Con lớn</option>
+          <option value="conNho">Con nhỏ</option>
+        </select>
+        <select id="editDaySel" class="field-input" style="width:auto">
+          <option value="0">Thứ Hai</option>
+          <option value="1">Thứ Ba</option>
+          <option value="2">Thứ Tư</option>
+          <option value="3">Thứ Năm</option>
+          <option value="4">Thứ Sáu</option>
+          <option value="5">Thứ Bảy</option>
+          <option value="6">Chủ Nhật</option>
+        </select>
+        <button type="button" id="addTemplateRowBtn" class="btn-soft">+ Thêm khung giờ</button>
+      </div>
+      <div id="templateEditorList" style="display:grid;gap:7px"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>💾 Sao lưu &amp; Chuyển dữ liệu sang máy khác</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" id="backupJsonBtn" class="btn-primary">⬇ Tải file sao lưu JSON</button>
+        <label for="restoreJsonInput" class="btn-soft" style="cursor:pointer">⬆ Khôi phục từ file JSON</label>
+        <input type="file" id="restoreJsonInput" accept=".json,application/json" style="display:none">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal: Day Details & Inbox -->
+<div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modalTitle">Chi tiết</h3>
+      <button type="button" id="modalCloseBtn" class="btn-soft">✕ Đóng</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+
+const STORE_KEY = 'tgb_giadinh_pro_v1';
+const DAY_NAMES = ['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ Nhật'];
+const DEFAULT_GRID = [["05:30–06:00", [{"t": "Mẹ thức dậy, vận động", "c": "me"}, {"t": "Mẹ thức dậy", "c": "me"}, {"t": "Mẹ thức dậy", "c": "me"}, {"t": "Mẹ thức dậy", "c": "me"}, {"t": "Mẹ thức dậy", "c": "me"}, {"t": "Mẹ thức dậy", "c": "me"}, {"t": "Mẹ thức dậy", "c": "me"}]], ["06:00–06:30", [{"t": "Chuẩn bị bữa sáng / đồ dùng", "c": "giaDinh"}, {"t": "Vận động / chuẩn bị", "c": "me"}, {"t": "Vận động / chuẩn bị", "c": "me"}, {"t": "Vận động / chuẩn bị", "c": "me"}, {"t": "Vận động / chuẩn bị", "c": "me"}, {"t": "Vận động / chuẩn bị", "c": "me"}, {"t": "Vận động / chuẩn bị", "c": "me"}]], ["06:30–07:00", [{"t": "Ăn sáng, đưa bé nhỏ đi học", "c": "giaDinh"}, {"t": "Ăn sáng, đưa bé nhỏ đi học", "c": "giaDinh"}, {"t": "Ăn sáng, đưa bé nhỏ đi học", "c": "giaDinh"}, {"t": "Ăn sáng, đưa bé nhỏ đi học", "c": "giaDinh"}, {"t": "Ăn sáng, đưa bé nhỏ đi học", "c": "giaDinh"}, {"t": "Ăn sáng", "c": "giaDinh"}, {"t": "Ăn sáng", "c": "giaDinh"}]], ["07:00–08:00", [{"t": "Mẹ dạy; bé nhỏ học", "c": "me"}, {"t": "Mẹ làm chuyên môn; bé nhỏ học", "c": "me"}, {"t": "Soạn giáo án / công việc", "c": "me"}, {"t": "Mẹ làm việc; con lớn chuẩn bị học thêm", "c": "me"}, {"t": "Mẹ làm việc; bé nhỏ học", "c": "me"}, {"t": "Việc nhà chung / học tập", "c": "giaDinh"}, {"t": "Chuẩn bị, đưa con lớn học thêm", "c": "giaDinh"}]], ["08:00–09:00", [{"t": "Mẹ dạy; bé nhỏ học", "c": "me"}, {"t": "Mẹ làm chuyên môn", "c": "me"}, {"t": "Công việc chuyên môn", "c": "me"}, {"t": "Đưa con lớn học thêm 8:30", "c": "giaDinh"}, {"t": "Mẹ làm việc", "c": "me"}, {"t": "Con lớn, bé nhỏ tự học", "c": "conLon"}, {"t": "Con lớn học thêm 9:00–10:30", "c": "conLon"}]], ["09:00–10:00", [{"t": "Mẹ dạy; bé nhỏ học", "c": "me"}, {"t": "Mẹ làm chuyên môn", "c": "me"}, {"t": "Công việc chuyên môn", "c": "me"}, {"t": "Con lớn học thêm; mẹ làm việc", "c": "conLon"}, {"t": "Mẹ làm việc", "c": "me"}, {"t": "Con lớn, bé nhỏ tự học", "c": "conLon"}, {"t": "Con lớn học thêm; mẹ nghỉ", "c": "conLon"}]], ["10:00–10:30", [{"t": "Đón bé nhỏ 10:10", "c": "giaDinh"}, {"t": "Đón bé nhỏ 10:10", "c": "giaDinh"}, {"t": "Đón bé nhỏ 10:10", "c": "giaDinh"}, {"t": "Đón bé nhỏ 10:10; đón con lớn 10:30", "c": "giaDinh"}, {"t": "Đón bé nhỏ 10:10", "c": "giaDinh"}, {"t": "Nghỉ / việc nhà", "c": "giaDinh"}, {"t": "Đón con lớn 10:30", "c": "giaDinh"}]], ["10:30–11:30", [{"t": "Ăn trưa / nghỉ", "c": "giaDinh"}, {"t": "Ăn trưa, nghỉ", "c": "giaDinh"}, {"t": "Ăn trưa, nghỉ", "c": "giaDinh"}, {"t": "Ăn trưa, nghỉ", "c": "giaDinh"}, {"t": "Ăn trưa, nghỉ", "c": "giaDinh"}, {"t": "Ăn trưa", "c": "giaDinh"}, {"t": "Ăn trưa / chuẩn bị", "c": "giaDinh"}]], ["11:30–12:15", [{"t": "Mẹ dạy; con lớn ăn trưa", "c": "me"}, {"t": "Con lớn ăn trưa", "c": "conLon"}, {"t": "Con lớn ăn trưa", "c": "conLon"}, {"t": "Con lớn ăn trưa", "c": "conLon"}, {"t": "Con lớn ăn trưa", "c": "conLon"}, {"t": "Nghỉ", "c": "giaDinh"}, {"t": "Nghỉ", "c": "giaDinh"}]], ["12:15–12:45", [{"t": "Đưa con lớn đi học (12:15)", "c": "giaDinh"}, {"t": "Đưa con lớn đi học", "c": "giaDinh"}, {"t": "Đưa con lớn đi học", "c": "giaDinh"}, {"t": "Đưa con lớn đi học", "c": "giaDinh"}, {"t": "Đưa con lớn đi học", "c": "giaDinh"}, {"t": "Con lớn chuẩn bị đi học", "c": "conLon"}, {"t": "Nghỉ", "c": "giaDinh"}]], ["12:45–13:30", [{"t": "Mẹ dạy", "c": "me"}, {"t": "Mẹ chuẩn bị / đi dạy", "c": "me"}, {"t": "Mẹ nghỉ", "c": "me"}, {"t": "Mẹ nghỉ", "c": "me"}, {"t": "Mẹ chuẩn bị đi dạy", "c": "me"}, {"t": "Mẹ nghỉ; con lớn học chiều", "c": "conLon"}, {"t": "Nghỉ", "c": "giaDinh"}]], ["13:30–14:00", [{"t": "Mẹ dạy; bé nhỏ chuẩn bị chiều", "c": "me"}, {"t": "Mẹ dạy; bé nhỏ chuẩn bị chiều", "c": "me"}, {"t": "Đưa bé nhỏ đi học", "c": "giaDinh"}, {"t": "Đưa bé nhỏ đi học", "c": "giaDinh"}, {"t": "Mẹ dạy; bé nhỏ nghỉ", "c": "me"}, {"t": "Mẹ nghỉ / việc nhà", "c": "giaDinh"}, {"t": "Nghỉ", "c": "giaDinh"}]], ["14:00–15:00", [{"t": "Bé nhỏ học; mẹ dạy", "c": "conNho"}, {"t": "Mẹ dạy; bé nhỏ học", "c": "me"}, {"t": "Mẹ làm việc; bé nhỏ học", "c": "me"}, {"t": "Mẹ làm việc; bé nhỏ học", "c": "me"}, {"t": "Mẹ dạy; bé nhỏ tự học", "c": "me"}, {"t": "Con lớn học; bé nhỏ nghỉ", "c": "conLon"}, {"t": "Tự học nhẹ / chuẩn bị tuần", "c": "conNho"}]], ["15:00–16:00", [{"t": "Bé nhỏ học; mẹ dạy", "c": "conNho"}, {"t": "Mẹ dạy; bé nhỏ học", "c": "me"}, {"t": "Mẹ làm việc; bé nhỏ học", "c": "me"}, {"t": "Mẹ làm việc; bé nhỏ học", "c": "me"}, {"t": "Mẹ dạy; bé nhỏ tự học", "c": "me"}, {"t": "Con lớn học; bé nhỏ nghỉ", "c": "conLon"}, {"t": "Tự học nhẹ / chuẩn bị tuần", "c": "conNho"}]], ["16:00–16:30", [{"t": "Đón bé nhỏ 16:20", "c": "giaDinh"}, {"t": "Đón bé nhỏ 16:20 (cần hỗ trợ)", "c": "giaDinh", "s": true}, {"t": "Đón bé nhỏ 16:20", "c": "giaDinh"}, {"t": "Đón bé nhỏ 16:20", "c": "giaDinh"}, {"t": "Bé nhỏ ở nhà", "c": "conNho"}, {"t": "Con lớn học", "c": "conLon"}, {"t": "Sinh hoạt gia đình", "c": "giaDinh"}]], ["16:30–17:15", [{"t": "Đón con lớn 17:15", "c": "giaDinh"}, {"t": "Đón con lớn 17:15", "c": "giaDinh"}, {"t": "Đón con lớn 17:15", "c": "giaDinh"}, {"t": "Đón con lớn 17:15", "c": "giaDinh"}, {"t": "Đón con lớn 17:15 (cần hỗ trợ)", "c": "giaDinh", "s": true}, {"t": "Đón con lớn 17:15", "c": "giaDinh"}, {"t": "Đi dạo / hoạt động chung", "c": "giaDinh"}]], ["17:15–17:45", [{"t": "Ăn nhẹ / chuẩn bị bé nhỏ", "c": "giaDinh"}, {"t": "Ăn tối", "c": "giaDinh"}, {"t": "Ăn tối", "c": "giaDinh"}, {"t": "Ăn tối", "c": "giaDinh"}, {"t": "Ăn tối", "c": "giaDinh"}, {"t": "Chuẩn bị bé nhỏ học thêm", "c": "conNho"}, {"t": "Chuẩn bị bữa tối", "c": "giaDinh"}]], ["17:45–19:00", [{"t": "Bé nhỏ học thêm 17:45–19:30; mẹ điều phối", "c": "conNho"}, {"t": "Sinh hoạt / nghỉ", "c": "giaDinh"}, {"t": "Sinh hoạt gia đình", "c": "giaDinh"}, {"t": "Sinh hoạt / nghỉ", "c": "giaDinh"}, {"t": "Sinh hoạt / nghỉ", "c": "giaDinh"}, {"t": "Bé nhỏ học thêm 17:45–19:30", "c": "conNho"}, {"t": "Ăn tối", "c": "giaDinh"}]], ["19:00–19:30", [{"t": "Bé nhỏ học thêm; con lớn học tối", "c": "conLon"}, {"t": "Con lớn học tối", "c": "conLon"}, {"t": "Con lớn học tối", "c": "conLon"}, {"t": "Con lớn học tối", "c": "conLon"}, {"t": "Con lớn học tối", "c": "conLon"}, {"t": "Con lớn học tối; bé nhỏ học thêm", "c": "conLon"}, {"t": "Con lớn học tối", "c": "conLon"}]], ["19:30–20:00", [{"t": "Đón bé nhỏ, ăn tối", "c": "giaDinh"}, {"t": "Bé nhỏ tự học", "c": "conNho"}, {"t": "Bé nhỏ tự học", "c": "conNho"}, {"t": "Bé nhỏ tự học", "c": "conNho"}, {"t": "Bé nhỏ tự học", "c": "conNho"}, {"t": "Đón bé nhỏ, ăn tối", "c": "giaDinh"}, {"t": "Bé nhỏ học nhẹ", "c": "conNho"}]], ["20:00–21:00", [{"t": "Con lớn học tối; bé nhỏ nghỉ", "c": "conLon"}, {"t": "Mẹ hỗ trợ bé nhỏ", "c": "me"}, {"t": "Mẹ hỗ trợ / sinh hoạt", "c": "me"}, {"t": "Mẹ hỗ trợ", "c": "me"}, {"t": "Mẹ hỗ trợ khi cần", "c": "me"}, {"t": "Con lớn học tối; bé nhỏ nghỉ", "c": "conLon"}, {"t": "Mẹ hỗ trợ / sinh hoạt chung", "c": "me"}]], ["21:00–21:30", [{"t": "Kiểm tra bài / chuẩn bị", "c": "giaDinh"}, {"t": "Kiểm tra bài, chuẩn bị", "c": "giaDinh"}, {"t": "Kiểm tra bài, chuẩn bị", "c": "giaDinh"}, {"t": "Kiểm tra bài, chuẩn bị", "c": "giaDinh"}, {"t": "Kiểm tra bài, chuẩn bị", "c": "giaDinh"}, {"t": "Kiểm tra bài", "c": "giaDinh"}, {"t": "Chuẩn bị tuần mới", "c": "giaDinh"}]], ["21:30–22:00", [{"t": "Nghỉ, ngủ", "c": "giaDinh"}, {"t": "Nghỉ, ngủ", "c": "giaDinh"}, {"t": "Nghỉ, ngủ", "c": "giaDinh"}, {"t": "Nghỉ, ngủ", "c": "giaDinh"}, {"t": "Nghỉ, ngủ", "c": "giaDinh"}, {"t": "Nghỉ, ngủ", "c": "giaDinh"}, {"t": "Nghỉ, ngủ", "c": "giaDinh"}]]];
+const DEFAULT_TEMPLATES = {"me": [[{"id": "05:30–06:00_0", "time": "05:30–06:00", "title": "Thức dậy, vận động", "c": "me"}, {"id": "06:00–06:30_1", "time": "06:00–06:30", "title": "Chuẩn bị bữa sáng / đồ dùng", "c": "giaDinh"}, {"id": "06:30–07:00_2", "time": "06:30–07:00", "title": "Ăn sáng, đưa bé nhỏ đi học", "c": "giaDinh"}, {"id": "07:00–08:00_3", "time": "07:00–08:00", "title": "Dạy học", "c": "me"}, {"id": "08:00–09:00_4", "time": "08:00–09:00", "title": "Dạy học", "c": "me"}, {"id": "09:00–10:00_5", "time": "09:00–10:00", "title": "Dạy học", "c": "me"}, {"id": "10:00–10:30_6", "time": "10:00–10:30", "title": "Đón bé nhỏ lúc 10:10", "c": "giaDinh"}, {"id": "10:30–11:30_7", "time": "10:30–11:30", "title": "Ăn trưa / nghỉ", "c": "giaDinh"}, {"id": "11:30–12:15_8", "time": "11:30–12:15", "title": "Dạy học", "c": "me"}, {"id": "12:15–12:45_9", "time": "12:15–12:45", "title": "Đưa con lớn đi học (12:15)", "c": "giaDinh"}, {"id": "12:45–13:30_10", "time": "12:45–13:30", "title": "Dạy học", "c": "me"}, {"id": "13:30–14:00_11", "time": "13:30–14:00", "title": "Dạy học", "c": "me"}, {"id": "14:00–15:00_12", "time": "14:00–15:00", "title": "Dạy học", "c": "me"}, {"id": "15:00–16:00_13", "time": "15:00–16:00", "title": "Dạy học", "c": "me"}, {"id": "16:00–16:30_14", "time": "16:00–16:30", "title": "Đón bé nhỏ lúc 16:20", "c": "giaDinh"}, {"id": "16:30–17:15_15", "time": "16:30–17:15", "title": "Đón con lớn lúc 17:15", "c": "giaDinh"}, {"id": "17:15–17:45_16", "time": "17:15–17:45", "title": "Ăn nhẹ / chuẩn bị bé nhỏ học thêm", "c": "giaDinh"}, {"id": "17:45–19:00_17", "time": "17:45–19:00", "title": "Điều phối (bé nhỏ học thêm 17:45–19:30)", "c": "me"}, {"id": "19:30–20:00_18", "time": "19:30–20:00", "title": "Đón bé nhỏ, ăn tối", "c": "giaDinh"}, {"id": "21:00–21:30_19", "time": "21:00–21:30", "title": "Kiểm tra bài / chuẩn bị", "c": "giaDinh"}, {"id": "21:30–22:00_20", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}], [{"id": "05:30–06:00_0", "time": "05:30–06:00", "title": "Thức dậy", "c": "me"}, {"id": "06:00–06:30_1", "time": "06:00–06:30", "title": "Vận động / chuẩn bị", "c": "me"}, {"id": "06:30–07:00_2", "time": "06:30–07:00", "title": "Ăn sáng, đưa bé nhỏ đi học", "c": "giaDinh"}, {"id": "07:00–08:00_3", "time": "07:00–08:00", "title": "Làm công việc chuyên môn", "c": "me"}, {"id": "08:00–09:00_4", "time": "08:00–09:00", "title": "Làm công việc chuyên môn", "c": "me"}, {"id": "09:00–10:00_5", "time": "09:00–10:00", "title": "Làm công việc chuyên môn", "c": "me"}, {"id": "10:00–10:30_6", "time": "10:00–10:30", "title": "Đón bé nhỏ lúc 10:10", "c": "giaDinh"}, {"id": "10:30–11:30_7", "time": "10:30–11:30", "title": "Ăn trưa, nghỉ", "c": "giaDinh"}, {"id": "12:15–12:45_8", "time": "12:15–12:45", "title": "Đưa con lớn đi học", "c": "giaDinh"}, {"id": "12:45–13:30_9", "time": "12:45–13:30", "title": "Chuẩn bị / đi dạy", "c": "me"}, {"id": "13:30–14:00_10", "time": "13:30–14:00", "title": "Dạy học", "c": "me"}, {"id": "14:00–15:00_11", "time": "14:00–15:00", "title": "Dạy học", "c": "me"}, {"id": "15:00–16:00_12", "time": "15:00–16:00", "title": "Dạy học", "c": "me"}, {"id": "16:00–16:30_13", "time": "16:00–16:30", "title": "Đón bé nhỏ 16:20 (cần hỗ trợ)", "c": "giaDinh", "s": true}, {"id": "16:30–17:15_14", "time": "16:30–17:15", "title": "Đón con lớn lúc 17:15", "c": "giaDinh"}, {"id": "17:15–17:45_15", "time": "17:15–17:45", "title": "Ăn tối", "c": "giaDinh"}, {"id": "17:45–19:00_16", "time": "17:45–19:00", "title": "Sinh hoạt / nghỉ", "c": "giaDinh"}, {"id": "20:00–21:00_17", "time": "20:00–21:00", "title": "Hỗ trợ bé nhỏ học", "c": "me"}, {"id": "21:00–21:30_18", "time": "21:00–21:30", "title": "Kiểm tra bài, chuẩn bị", "c": "giaDinh"}, {"id": "21:30–22:00_19", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}], [{"id": "05:30–06:00_0", "time": "05:30–06:00", "title": "Thức dậy", "c": "me"}, {"id": "06:00–06:30_1", "time": "06:00–06:30", "title": "Vận động / chuẩn bị", "c": "me"}, {"id": "06:30–07:00_2", "time": "06:30–07:00", "title": "Ăn sáng, đưa bé nhỏ đi học", "c": "giaDinh"}, {"id": "07:00–08:00_3", "time": "07:00–08:00", "title": "Soạn giáo án / công việc", "c": "me"}, {"id": "08:00–09:00_4", "time": "08:00–09:00", "title": "Công việc chuyên môn", "c": "me"}, {"id": "09:00–10:00_5", "time": "09:00–10:00", "title": "Công việc chuyên môn", "c": "me"}, {"id": "10:00–10:30_6", "time": "10:00–10:30", "title": "Đón bé nhỏ lúc 10:10", "c": "giaDinh"}, {"id": "10:30–11:30_7", "time": "10:30–11:30", "title": "Ăn trưa, nghỉ", "c": "giaDinh"}, {"id": "12:15–12:45_8", "time": "12:15–12:45", "title": "Đưa con lớn đi học", "c": "giaDinh"}, {"id": "12:45–13:30_9", "time": "12:45–13:30", "title": "Nghỉ trưa", "c": "me"}, {"id": "13:30–14:00_10", "time": "13:30–14:00", "title": "Đưa bé nhỏ đi học chiều", "c": "giaDinh"}, {"id": "14:00–15:00_11", "time": "14:00–15:00", "title": "Làm việc", "c": "me"}, {"id": "15:00–16:00_12", "time": "15:00–16:00", "title": "Làm việc", "c": "me"}, {"id": "16:00–16:30_13", "time": "16:00–16:30", "title": "Đón bé nhỏ lúc 16:20", "c": "giaDinh"}, {"id": "16:30–17:15_14", "time": "16:30–17:15", "title": "Đón con lớn lúc 17:15", "c": "giaDinh"}, {"id": "17:15–17:45_15", "time": "17:15–17:45", "title": "Ăn tối", "c": "giaDinh"}, {"id": "17:45–19:00_16", "time": "17:45–19:00", "title": "Sinh hoạt gia đình", "c": "giaDinh"}, {"id": "20:00–21:00_17", "time": "20:00–21:00", "title": "Hỗ trợ học tập / sinh hoạt", "c": "me"}, {"id": "21:00–21:30_18", "time": "21:00–21:30", "title": "Kiểm tra bài, chuẩn bị", "c": "giaDinh"}, {"id": "21:30–22:00_19", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}], [{"id": "05:30–06:00_0", "time": "05:30–06:00", "title": "Thức dậy", "c": "me"}, {"id": "06:00–06:30_1", "time": "06:00–06:30", "title": "Vận động / chuẩn bị", "c": "me"}, {"id": "06:30–07:00_2", "time": "06:30–07:00", "title": "Ăn sáng, đưa bé nhỏ đi học", "c": "giaDinh"}, {"id": "07:00–08:00_3", "time": "07:00–08:00", "title": "Làm việc", "c": "me"}, {"id": "08:00–09:00_4", "time": "08:00–09:00", "title": "Đưa con lớn học thêm (8:30)", "c": "giaDinh"}, {"id": "09:00–10:00_5", "time": "09:00–10:00", "title": "Làm việc", "c": "me"}, {"id": "10:00–10:30_6", "time": "10:00–10:30", "title": "Đón bé nhỏ 10:10; đón con lớn 10:30", "c": "giaDinh"}, {"id": "10:30–11:30_7", "time": "10:30–11:30", "title": "Ăn trưa, nghỉ", "c": "giaDinh"}, {"id": "12:15–12:45_8", "time": "12:15–12:45", "title": "Đưa con lớn đi học", "c": "giaDinh"}, {"id": "12:45–13:30_9", "time": "12:45–13:30", "title": "Nghỉ trưa", "c": "me"}, {"id": "13:30–14:00_10", "time": "13:30–14:00", "title": "Đưa bé nhỏ đi học chiều", "c": "giaDinh"}, {"id": "14:00–15:00_11", "time": "14:00–15:00", "title": "Làm việc", "c": "me"}, {"id": "15:00–16:00_12", "time": "15:00–16:00", "title": "Làm việc", "c": "me"}, {"id": "16:00–16:30_13", "time": "16:00–16:30", "title": "Đón bé nhỏ lúc 16:20", "c": "giaDinh"}, {"id": "16:30–17:15_14", "time": "16:30–17:15", "title": "Đón con lớn lúc 17:15", "c": "giaDinh"}, {"id": "17:15–17:45_15", "time": "17:15–17:45", "title": "Ăn tối", "c": "giaDinh"}, {"id": "17:45–19:00_16", "time": "17:45–19:00", "title": "Sinh hoạt / nghỉ", "c": "giaDinh"}, {"id": "20:00–21:00_17", "time": "20:00–21:00", "title": "Hỗ trợ các con học", "c": "me"}, {"id": "21:00–21:30_18", "time": "21:00–21:30", "title": "Kiểm tra bài, chuẩn bị", "c": "giaDinh"}, {"id": "21:30–22:00_19", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}], [{"id": "05:30–06:00_0", "time": "05:30–06:00", "title": "Thức dậy", "c": "me"}, {"id": "06:00–06:30_1", "time": "06:00–06:30", "title": "Vận động / chuẩn bị", "c": "me"}, {"id": "06:30–07:00_2", "time": "06:30–07:00", "title": "Ăn sáng, đưa bé nhỏ đi học", "c": "giaDinh"}, {"id": "07:00–08:00_3", "time": "07:00–08:00", "title": "Làm việc", "c": "me"}, {"id": "08:00–09:00_4", "time": "08:00–09:00", "title": "Làm việc", "c": "me"}, {"id": "09:00–10:00_5", "time": "09:00–10:00", "title": "Làm việc", "c": "me"}, {"id": "10:00–10:30_6", "time": "10:00–10:30", "title": "Đón bé nhỏ lúc 10:10", "c": "giaDinh"}, {"id": "10:30–11:30_7", "time": "10:30–11:30", "title": "Ăn trưa, nghỉ", "c": "giaDinh"}, {"id": "12:15–12:45_8", "time": "12:15–12:45", "title": "Đưa con lớn đi học", "c": "giaDinh"}, {"id": "12:45–13:30_9", "time": "12:45–13:30", "title": "Chuẩn bị đi dạy", "c": "me"}, {"id": "13:30–14:00_10", "time": "13:30–14:00", "title": "Dạy học", "c": "me"}, {"id": "14:00–15:00_11", "time": "14:00–15:00", "title": "Dạy học", "c": "me"}, {"id": "15:00–16:00_12", "time": "15:00–16:00", "title": "Dạy học", "c": "me"}, {"id": "16:30–17:15_13", "time": "16:30–17:15", "title": "Đón con lớn 17:15 (cần hỗ trợ)", "c": "giaDinh", "s": true}, {"id": "17:15–17:45_14", "time": "17:15–17:45", "title": "Ăn tối", "c": "giaDinh"}, {"id": "17:45–19:00_15", "time": "17:45–19:00", "title": "Sinh hoạt / nghỉ", "c": "giaDinh"}, {"id": "20:00–21:00_16", "time": "20:00–21:00", "title": "Hỗ trợ khi cần", "c": "me"}, {"id": "21:00–21:30_17", "time": "21:00–21:30", "title": "Kiểm tra bài, chuẩn bị", "c": "giaDinh"}, {"id": "21:30–22:00_18", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}], [{"id": "05:30–06:00_0", "time": "05:30–06:00", "title": "Thức dậy", "c": "me"}, {"id": "06:00–06:30_1", "time": "06:00–06:30", "title": "Vận động / chuẩn bị", "c": "me"}, {"id": "06:30–07:00_2", "time": "06:30–07:00", "title": "Ăn sáng cùng gia đình", "c": "giaDinh"}, {"id": "07:00–08:00_3", "time": "07:00–08:00", "title": "Việc nhà chung / hỗ trợ học tập", "c": "giaDinh"}, {"id": "10:00–10:30_4", "time": "10:00–10:30", "title": "Nghỉ / việc nhà", "c": "giaDinh"}, {"id": "10:30–11:30_5", "time": "10:30–11:30", "title": "Ăn trưa", "c": "giaDinh"}, {"id": "11:30–12:15_6", "time": "11:30–12:15", "title": "Nghỉ trưa", "c": "giaDinh"}, {"id": "12:45–13:30_7", "time": "12:45–13:30", "title": "Nghỉ trưa", "c": "me"}, {"id": "13:30–14:00_8", "time": "13:30–14:00", "title": "Nghỉ / việc nhà", "c": "giaDinh"}, {"id": "16:30–17:15_9", "time": "16:30–17:15", "title": "Đón con lớn lúc 17:15", "c": "giaDinh"}, {"id": "17:15–17:45_10", "time": "17:15–17:45", "title": "Chuẩn bị bé nhỏ đi học thêm", "c": "giaDinh"}, {"id": "19:30–20:00_11", "time": "19:30–20:00", "title": "Đón bé nhỏ, ăn tối", "c": "giaDinh"}, {"id": "21:00–21:30_12", "time": "21:00–21:30", "title": "Kiểm tra bài", "c": "giaDinh"}, {"id": "21:30–22:00_13", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}], [{"id": "05:30–06:00_0", "time": "05:30–06:00", "title": "Thức dậy", "c": "me"}, {"id": "06:00–06:30_1", "time": "06:00–06:30", "title": "Vận động / chuẩn bị", "c": "me"}, {"id": "06:30–07:00_2", "time": "06:30–07:00", "title": "Ăn sáng cùng gia đình", "c": "giaDinh"}, {"id": "07:00–08:00_3", "time": "07:00–08:00", "title": "Chuẩn bị, đưa con lớn đi học thêm", "c": "giaDinh"}, {"id": "09:00–10:00_4", "time": "09:00–10:00", "title": "Nghỉ ngơi", "c": "me"}, {"id": "10:00–10:30_5", "time": "10:00–10:30", "title": "Đón con lớn lúc 10:30", "c": "giaDinh"}, {"id": "10:30–11:30_6", "time": "10:30–11:30", "title": "Ăn trưa / chuẩn bị", "c": "giaDinh"}, {"id": "11:30–12:15_7", "time": "11:30–12:15", "title": "Nghỉ trưa", "c": "giaDinh"}, {"id": "12:15–12:45_8", "time": "12:15–12:45", "title": "Nghỉ trưa", "c": "giaDinh"}, {"id": "12:45–13:30_9", "time": "12:45–13:30", "title": "Nghỉ", "c": "giaDinh"}, {"id": "13:30–14:00_10", "time": "13:30–14:00", "title": "Nghỉ", "c": "giaDinh"}, {"id": "14:00–15:00_11", "time": "14:00–15:00", "title": "Chuẩn bị kế hoạch tuần mới", "c": "giaDinh"}, {"id": "15:00–16:00_12", "time": "15:00–16:00", "title": "Chuẩn bị kế hoạch tuần mới", "c": "giaDinh"}, {"id": "16:00–16:30_13", "time": "16:00–16:30", "title": "Sinh hoạt gia đình", "c": "giaDinh"}, {"id": "16:30–17:15_14", "time": "16:30–17:15", "title": "Đi dạo / hoạt động chung", "c": "giaDinh"}, {"id": "17:15–17:45_15", "time": "17:15–17:45", "title": "Chuẩn bị bữa tối", "c": "giaDinh"}, {"id": "17:45–19:00_16", "time": "17:45–19:00", "title": "Ăn tối", "c": "giaDinh"}, {"id": "20:00–21:00_17", "time": "20:00–21:00", "title": "Hỗ trợ / sinh hoạt chung", "c": "me"}, {"id": "21:00–21:30_18", "time": "21:00–21:30", "title": "Chuẩn bị tuần mới", "c": "giaDinh"}, {"id": "21:30–22:00_19", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}]], "conLon": [[{"id": "06:00–06:30_0", "time": "06:00–06:30", "title": "Vận động, vệ sinh & chuẩn bị đồ dùng", "c": "giaDinh"}, {"id": "06:30–07:00_1", "time": "06:30–07:00", "title": "Ăn sáng", "c": "giaDinh"}, {"id": "11:30–12:15_2", "time": "11:30–12:15", "title": "Ăn trưa", "c": "conLon"}, {"id": "12:15–12:45_3", "time": "12:15–12:45", "title": "Đi học chiều (12:15)", "c": "conLon"}, {"id": "14:00–15:00_4", "time": "14:00–15:00", "title": "Học chiều trên lớp", "c": "conLon"}, {"id": "15:00–16:00_5", "time": "15:00–16:00", "title": "Học chiều trên lớp", "c": "conLon"}, {"id": "16:30–17:15_6", "time": "16:30–17:15", "title": "Tan học 17:15 (Mẹ đón)", "c": "conLon"}, {"id": "19:00–19:30_7", "time": "19:00–19:30", "title": "Học tối", "c": "conLon"}, {"id": "19:30–20:00_8", "time": "19:30–20:00", "title": "Ăn tối cùng gia đình", "c": "giaDinh"}, {"id": "20:00–21:00_9", "time": "20:00–21:00", "title": "Học tối", "c": "conLon"}, {"id": "21:00–21:30_10", "time": "21:00–21:30", "title": "Kiểm tra bài / chuẩn bị", "c": "conLon"}, {"id": "21:30–22:00_11", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}], [{"id": "06:00–06:30_0", "time": "06:00–06:30", "title": "Vận động, vệ sinh & chuẩn bị đồ dùng", "c": "giaDinh"}, {"id": "06:30–07:00_1", "time": "06:30–07:00", "title": "Ăn sáng", "c": "giaDinh"}, {"id": "11:30–12:15_2", "time": "11:30–12:15", "title": "Ăn trưa", "c": "conLon"}, {"id": "12:15–12:45_3", "time": "12:15–12:45", "title": "Đi học chiều (12:15)", "c": "conLon"}, {"id": "14:00–15:00_4", "time": "14:00–15:00", "title": "Học chiều trên lớp", "c": "conLon"}, {"id": "15:00–16:00_5", "time": "15:00–16:00", "title": "Học chiều trên lớp", "c": "conLon"}, {"id": "16:30–17:15_6", "time": "16:30–17:15", "title": "Tan học 17:15 (Mẹ đón)", "c": "conLon"}, {"id": "17:15–17:45_7", "time": "17:15–17:45", "title": "Ăn tối", "c": "giaDinh"}, {"id": "17:45–19:00_8", "time": "17:45–19:00", "title": "Sinh hoạt / nghỉ", "c": "giaDinh"}, {"id": "19:00–19:30_9", "time": "19:00–19:30", "title": "Học tối", "c": "conLon"}, {"id": "21:00–21:30_10", "time": "21:00–21:30", "title": "Kiểm tra bài, chuẩn bị", "c": "conLon"}, {"id": "21:30–22:00_11", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}], [{"id": "06:00–06:30_0", "time": "06:00–06:30", "title": "Vận động, vệ sinh & chuẩn bị đồ dùng", "c": "giaDinh"}, {"id": "06:30–07:00_1", "time": "06:30–07:00", "title": "Ăn sáng", "c": "giaDinh"}, {"id": "11:30–12:15_2", "time": "11:30–12:15", "title": "Ăn trưa", "c": "conLon"}, {"id": "12:15–12:45_3", "time": "12:15–12:45", "title": "Đi học chiều (12:15)", "c": "conLon"}, {"id": "14:00–15:00_4", "time": "14:00–15:00", "title": "Học chiều trên lớp", "c": "conLon"}, {"id": "15:00–16:00_5", "time": "15:00–16:00", "title": "Học chiều trên lớp", "c": "conLon"}, {"id": "16:30–17:15_6", "time": "16:30–17:15", "title": "Tan học 17:15 (Mẹ đón)", "c": "conLon"}, {"id": "17:15–17:45_7", "time": "17:15–17:45", "title": "Ăn tối", "c": "giaDinh"}, {"id": "17:45–19:00_8", "time": "17:45–19:00", "title": "Sinh hoạt gia đình", "c": "giaDinh"}, {"id": "19:00–19:30_9", "time": "19:00–19:30", "title": "Học tối", "c": "conLon"}, {"id": "20:00–21:00_10", "time": "20:00–21:00", "title": "Học tối / Mẹ hỗ trợ", "c": "conLon"}, {"id": "21:00–21:30_11", "time": "21:00–21:30", "title": "Kiểm tra bài, chuẩn bị", "c": "conLon"}, {"id": "21:30–22:00_12", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}], [{"id": "06:00–06:30_0", "time": "06:00–06:30", "title": "Vận động, vệ sinh & chuẩn bị đồ dùng", "c": "giaDinh"}, {"id": "06:30–07:00_1", "time": "06:30–07:00", "title": "Ăn sáng", "c": "giaDinh"}, {"id": "07:00–08:00_2", "time": "07:00–08:00", "title": "Chuẩn bị đi học thêm (8:30)", "c": "conLon"}, {"id": "08:00–09:00_3", "time": "08:00–09:00", "title": "Đi học thêm (8:30)", "c": "conLon"}, {"id": "09:00–10:00_4", "time": "09:00–10:00", "title": "Học thêm", "c": "conLon"}, {"id": "10:00–10:30_5", "time": "10:00–10:30", "title": "Tan học thêm 10:30", "c": "conLon"}, {"id": "11:30–12:15_6", "time": "11:30–12:15", "title": "Ăn trưa", "c": "conLon"}, {"id": "12:15–12:45_7", "time": "12:15–12:45", "title": "Đi học chiều (12:15)", "c": "conLon"}, {"id": "14:00–15:00_8", "time": "14:00–15:00", "title": "Học chiều trên lớp", "c": "conLon"}, {"id": "15:00–16:00_9", "time": "15:00–16:00", "title": "Học chiều trên lớp", "c": "conLon"}, {"id": "16:30–17:15_10", "time": "16:30–17:15", "title": "Tan học 17:15 (Mẹ đón)", "c": "conLon"}, {"id": "17:15–17:45_11", "time": "17:15–17:45", "title": "Ăn tối", "c": "giaDinh"}, {"id": "17:45–19:00_12", "time": "17:45–19:00", "title": "Sinh hoạt / nghỉ", "c": "giaDinh"}, {"id": "19:00–19:30_13", "time": "19:00–19:30", "title": "Học tối", "c": "conLon"}, {"id": "20:00–21:00_14", "time": "20:00–21:00", "title": "Học tối / Mẹ hỗ trợ", "c": "conLon"}, {"id": "21:00–21:30_15", "time": "21:00–21:30", "title": "Kiểm tra bài, chuẩn bị", "c": "conLon"}, {"id": "21:30–22:00_16", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}], [{"id": "06:00–06:30_0", "time": "06:00–06:30", "title": "Vận động, vệ sinh & chuẩn bị đồ dùng", "c": "giaDinh"}, {"id": "06:30–07:00_1", "time": "06:30–07:00", "title": "Ăn sáng", "c": "giaDinh"}, {"id": "11:30–12:15_2", "time": "11:30–12:15", "title": "Ăn trưa", "c": "conLon"}, {"id": "12:15–12:45_3", "time": "12:15–12:45", "title": "Đi học chiều (12:15)", "c": "conLon"}, {"id": "14:00–15:00_4", "time": "14:00–15:00", "title": "Học chiều trên lớp", "c": "conLon"}, {"id": "15:00–16:00_5", "time": "15:00–16:00", "title": "Học chiều trên lớp", "c": "conLon"}, {"id": "16:30–17:15_6", "time": "16:30–17:15", "title": "Tan học 17:15 (người hỗ trợ đón)", "c": "conLon", "s": true}, {"id": "17:15–17:45_7", "time": "17:15–17:45", "title": "Ăn tối", "c": "giaDinh"}, {"id": "17:45–19:00_8", "time": "17:45–19:00", "title": "Sinh hoạt / nghỉ", "c": "giaDinh"}, {"id": "19:00–19:30_9", "time": "19:00–19:30", "title": "Học tối", "c": "conLon"}, {"id": "20:00–21:00_10", "time": "20:00–21:00", "title": "Học tối (Mẹ hỗ trợ khi cần)", "c": "conLon"}, {"id": "21:00–21:30_11", "time": "21:00–21:30", "title": "Kiểm tra bài, chuẩn bị", "c": "conLon"}, {"id": "21:30–22:00_12", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}], [{"id": "06:00–06:30_0", "time": "06:00–06:30", "title": "Vận động, vệ sinh & chuẩn bị đồ dùng", "c": "giaDinh"}, {"id": "06:30–07:00_1", "time": "06:30–07:00", "title": "Ăn sáng", "c": "giaDinh"}, {"id": "07:00–08:00_2", "time": "07:00–08:00", "title": "Việc nhà chung / học tập", "c": "giaDinh"}, {"id": "08:00–09:00_3", "time": "08:00–09:00", "title": "Tự học buổi sáng", "c": "conLon"}, {"id": "09:00–10:00_4", "time": "09:00–10:00", "title": "Tự học buổi sáng", "c": "conLon"}, {"id": "10:00–10:30_5", "time": "10:00–10:30", "title": "Nghỉ / phụ việc nhà", "c": "giaDinh"}, {"id": "10:30–11:30_6", "time": "10:30–11:30", "title": "Ăn trưa", "c": "giaDinh"}, {"id": "11:30–12:15_7", "time": "11:30–12:15", "title": "Nghỉ trưa", "c": "giaDinh"}, {"id": "12:15–12:45_8", "time": "12:15–12:45", "title": "Chuẩn bị đi học chiều", "c": "conLon"}, {"id": "12:45–13:30_9", "time": "12:45–13:30", "title": "Học chiều", "c": "conLon"}, {"id": "13:30–14:00_10", "time": "13:30–14:00", "title": "Học chiều", "c": "conLon"}, {"id": "14:00–15:00_11", "time": "14:00–15:00", "title": "Học chiều", "c": "conLon"}, {"id": "15:00–16:00_12", "time": "15:00–16:00", "title": "Học chiều", "c": "conLon"}, {"id": "16:00–16:30_13", "time": "16:00–16:30", "title": "Học chiều", "c": "conLon"}, {"id": "16:30–17:15_14", "time": "16:30–17:15", "title": "Tan học 17:15 (Mẹ đón)", "c": "conLon"}, {"id": "19:00–19:30_15", "time": "19:00–19:30", "title": "Học tối", "c": "conLon"}, {"id": "19:30–20:00_16", "time": "19:30–20:00", "title": "Ăn tối cùng gia đình", "c": "giaDinh"}, {"id": "20:00–21:00_17", "time": "20:00–21:00", "title": "Học tối", "c": "conLon"}, {"id": "21:00–21:30_18", "time": "21:00–21:30", "title": "Kiểm tra bài", "c": "conLon"}, {"id": "21:30–22:00_19", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}], [{"id": "06:00–06:30_0", "time": "06:00–06:30", "title": "Vận động, vệ sinh & chuẩn bị đồ dùng", "c": "giaDinh"}, {"id": "06:30–07:00_1", "time": "06:30–07:00", "title": "Ăn sáng", "c": "giaDinh"}, {"id": "07:00–08:00_2", "time": "07:00–08:00", "title": "Chuẩn bị đi học thêm", "c": "conLon"}, {"id": "08:00–09:00_3", "time": "08:00–09:00", "title": "Học thêm (9:00–10:30)", "c": "conLon"}, {"id": "09:00–10:00_4", "time": "09:00–10:00", "title": "Học thêm (đến 10:30)", "c": "conLon"}, {"id": "10:00–10:30_5", "time": "10:00–10:30", "title": "Tan học thêm 10:30", "c": "conLon"}, {"id": "10:30–11:30_6", "time": "10:30–11:30", "title": "Ăn trưa / chuẩn bị", "c": "giaDinh"}, {"id": "11:30–12:15_7", "time": "11:30–12:15", "title": "Nghỉ trưa", "c": "giaDinh"}, {"id": "14:00–15:00_8", "time": "14:00–15:00", "title": "Tự học nhẹ / chuẩn bị tuần", "c": "conLon"}, {"id": "15:00–16:00_9", "time": "15:00–16:00", "title": "Tự học nhẹ / chuẩn bị tuần", "c": "conLon"}, {"id": "16:00–16:30_10", "time": "16:00–16:30", "title": "Sinh hoạt gia đình", "c": "giaDinh"}, {"id": "16:30–17:15_11", "time": "16:30–17:15", "title": "Đi dạo / hoạt động chung", "c": "giaDinh"}, {"id": "17:15–17:45_12", "time": "17:15–17:45", "title": "Phụ chuẩn bị bữa tối", "c": "giaDinh"}, {"id": "17:45–19:00_13", "time": "17:45–19:00", "title": "Ăn tối", "c": "giaDinh"}, {"id": "19:00–19:30_14", "time": "19:00–19:30", "title": "Học tối", "c": "conLon"}, {"id": "20:00–21:00_15", "time": "20:00–21:00", "title": "Sinh hoạt chung / chuẩn bị bài", "c": "giaDinh"}, {"id": "21:00–21:30_16", "time": "21:00–21:30", "title": "Chuẩn bị tuần mới", "c": "conLon"}, {"id": "21:30–22:00_17", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}]], "conNho": [[{"id": "06:00–06:30_0", "time": "06:00–06:30", "title": "Thức dậy, vệ sinh & chuẩn bị đồ dùng", "c": "giaDinh"}, {"id": "06:30–07:00_1", "time": "06:30–07:00", "title": "Ăn sáng, đi học sáng", "c": "conNho"}, {"id": "07:00–08:00_2", "time": "07:00–08:00", "title": "Học sáng trên lớp", "c": "conNho"}, {"id": "08:00–09:00_3", "time": "08:00–09:00", "title": "Học sáng trên lớp", "c": "conNho"}, {"id": "09:00–10:00_4", "time": "09:00–10:00", "title": "Học sáng trên lớp", "c": "conNho"}, {"id": "10:00–10:30_5", "time": "10:00–10:30", "title": "Tan học 10:10 (Mẹ đón)", "c": "conNho"}, {"id": "10:30–11:30_6", "time": "10:30–11:30", "title": "Ăn trưa / nghỉ", "c": "giaDinh"}, {"id": "13:30–14:00_7", "time": "13:30–14:00", "title": "Chuẩn bị học chiều", "c": "conNho"}, {"id": "14:00–15:00_8", "time": "14:00–15:00", "title": "Học chiều", "c": "conNho"}, {"id": "15:00–16:00_9", "time": "15:00–16:00", "title": "Học chiều", "c": "conNho"}, {"id": "16:00–16:30_10", "time": "16:00–16:30", "title": "Tan học 16:20", "c": "conNho"}, {"id": "17:15–17:45_11", "time": "17:15–17:45", "title": "Ăn nhẹ / chuẩn bị học thêm", "c": "conNho"}, {"id": "17:45–19:00_12", "time": "17:45–19:00", "title": "Học thêm (17:45–19:30)", "c": "conNho"}, {"id": "19:00–19:30_13", "time": "19:00–19:30", "title": "Học thêm (đến 19:30)", "c": "conNho"}, {"id": "19:30–20:00_14", "time": "19:30–20:00", "title": "Về nhà, ăn tối", "c": "giaDinh"}, {"id": "20:00–21:00_15", "time": "20:00–21:00", "title": "Nghỉ ngơi", "c": "conNho"}, {"id": "21:00–21:30_16", "time": "21:00–21:30", "title": "Kiểm tra bài / chuẩn bị", "c": "conNho"}, {"id": "21:30–22:00_17", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}], [{"id": "06:00–06:30_0", "time": "06:00–06:30", "title": "Thức dậy, vệ sinh & chuẩn bị đồ dùng", "c": "giaDinh"}, {"id": "06:30–07:00_1", "time": "06:30–07:00", "title": "Ăn sáng, đi học sáng", "c": "conNho"}, {"id": "07:00–08:00_2", "time": "07:00–08:00", "title": "Học sáng trên lớp", "c": "conNho"}, {"id": "08:00–09:00_3", "time": "08:00–09:00", "title": "Học sáng trên lớp", "c": "conNho"}, {"id": "09:00–10:00_4", "time": "09:00–10:00", "title": "Học sáng trên lớp", "c": "conNho"}, {"id": "10:00–10:30_5", "time": "10:00–10:30", "title": "Tan học 10:10 (Mẹ đón)", "c": "conNho"}, {"id": "10:30–11:30_6", "time": "10:30–11:30", "title": "Ăn trưa, nghỉ", "c": "giaDinh"}, {"id": "13:30–14:00_7", "time": "13:30–14:00", "title": "Chuẩn bị học chiều", "c": "conNho"}, {"id": "14:00–15:00_8", "time": "14:00–15:00", "title": "Học chiều", "c": "conNho"}, {"id": "15:00–16:00_9", "time": "15:00–16:00", "title": "Học chiều", "c": "conNho"}, {"id": "16:00–16:30_10", "time": "16:00–16:30", "title": "Tan học 16:20 (người hỗ trợ đón)", "c": "conNho", "s": true}, {"id": "17:15–17:45_11", "time": "17:15–17:45", "title": "Ăn tối", "c": "giaDinh"}, {"id": "17:45–19:00_12", "time": "17:45–19:00", "title": "Sinh hoạt / nghỉ", "c": "giaDinh"}, {"id": "19:30–20:00_13", "time": "19:30–20:00", "title": "Tự học buổi tối", "c": "conNho"}, {"id": "20:00–21:00_14", "time": "20:00–21:00", "title": "Học bài cùng Mẹ hỗ trợ", "c": "conNho"}, {"id": "21:00–21:30_15", "time": "21:00–21:30", "title": "Kiểm tra bài, chuẩn bị", "c": "conNho"}, {"id": "21:30–22:00_16", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}], [{"id": "06:00–06:30_0", "time": "06:00–06:30", "title": "Thức dậy, vệ sinh & chuẩn bị đồ dùng", "c": "giaDinh"}, {"id": "06:30–07:00_1", "time": "06:30–07:00", "title": "Ăn sáng, đi học sáng", "c": "conNho"}, {"id": "07:00–08:00_2", "time": "07:00–08:00", "title": "Học sáng trên lớp", "c": "conNho"}, {"id": "08:00–09:00_3", "time": "08:00–09:00", "title": "Học sáng trên lớp", "c": "conNho"}, {"id": "09:00–10:00_4", "time": "09:00–10:00", "title": "Học sáng trên lớp", "c": "conNho"}, {"id": "10:00–10:30_5", "time": "10:00–10:30", "title": "Tan học 10:10 (Mẹ đón)", "c": "conNho"}, {"id": "10:30–11:30_6", "time": "10:30–11:30", "title": "Ăn trưa, nghỉ", "c": "giaDinh"}, {"id": "13:30–14:00_7", "time": "13:30–14:00", "title": "Đi học chiều", "c": "conNho"}, {"id": "14:00–15:00_8", "time": "14:00–15:00", "title": "Học chiều", "c": "conNho"}, {"id": "15:00–16:00_9", "time": "15:00–16:00", "title": "Học chiều", "c": "conNho"}, {"id": "16:00–16:30_10", "time": "16:00–16:30", "title": "Tan học 16:20", "c": "conNho"}, {"id": "17:15–17:45_11", "time": "17:15–17:45", "title": "Ăn tối", "c": "giaDinh"}, {"id": "17:45–19:00_12", "time": "17:45–19:00", "title": "Sinh hoạt gia đình", "c": "giaDinh"}, {"id": "19:30–20:00_13", "time": "19:30–20:00", "title": "Tự học buổi tối", "c": "conNho"}, {"id": "20:00–21:00_14", "time": "20:00–21:00", "title": "Sinh hoạt / Mẹ hỗ trợ", "c": "giaDinh"}, {"id": "21:00–21:30_15", "time": "21:00–21:30", "title": "Kiểm tra bài, chuẩn bị", "c": "conNho"}, {"id": "21:30–22:00_16", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}], [{"id": "06:00–06:30_0", "time": "06:00–06:30", "title": "Thức dậy, vệ sinh & chuẩn bị đồ dùng", "c": "giaDinh"}, {"id": "06:30–07:00_1", "time": "06:30–07:00", "title": "Ăn sáng, đi học sáng", "c": "conNho"}, {"id": "07:00–08:00_2", "time": "07:00–08:00", "title": "Học sáng trên lớp", "c": "conNho"}, {"id": "08:00–09:00_3", "time": "08:00–09:00", "title": "Học sáng trên lớp", "c": "conNho"}, {"id": "09:00–10:00_4", "time": "09:00–10:00", "title": "Học sáng trên lớp", "c": "conNho"}, {"id": "10:00–10:30_5", "time": "10:00–10:30", "title": "Tan học 10:10 (Mẹ đón)", "c": "conNho"}, {"id": "10:30–11:30_6", "time": "10:30–11:30", "title": "Ăn trưa, nghỉ", "c": "giaDinh"}, {"id": "13:30–14:00_7", "time": "13:30–14:00", "title": "Đi học chiều", "c": "conNho"}, {"id": "14:00–15:00_8", "time": "14:00–15:00", "title": "Học chiều", "c": "conNho"}, {"id": "15:00–16:00_9", "time": "15:00–16:00", "title": "Học chiều", "c": "conNho"}, {"id": "16:00–16:30_10", "time": "16:00–16:30", "title": "Tan học 16:20", "c": "conNho"}, {"id": "17:15–17:45_11", "time": "17:15–17:45", "title": "Ăn tối", "c": "giaDinh"}, {"id": "17:45–19:00_12", "time": "17:45–19:00", "title": "Sinh hoạt / nghỉ", "c": "giaDinh"}, {"id": "19:30–20:00_13", "time": "19:30–20:00", "title": "Tự học buổi tối", "c": "conNho"}, {"id": "20:00–21:00_14", "time": "20:00–21:00", "title": "Học bài / Mẹ hỗ trợ", "c": "conNho"}, {"id": "21:00–21:30_15", "time": "21:00–21:30", "title": "Kiểm tra bài, chuẩn bị", "c": "conNho"}, {"id": "21:30–22:00_16", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}], [{"id": "06:00–06:30_0", "time": "06:00–06:30", "title": "Thức dậy, vệ sinh & chuẩn bị đồ dùng", "c": "giaDinh"}, {"id": "06:30–07:00_1", "time": "06:30–07:00", "title": "Ăn sáng, đi học sáng", "c": "conNho"}, {"id": "07:00–08:00_2", "time": "07:00–08:00", "title": "Học sáng trên lớp", "c": "conNho"}, {"id": "08:00–09:00_3", "time": "08:00–09:00", "title": "Học sáng trên lớp", "c": "conNho"}, {"id": "09:00–10:00_4", "time": "09:00–10:00", "title": "Học sáng trên lớp", "c": "conNho"}, {"id": "10:00–10:30_5", "time": "10:00–10:30", "title": "Tan học 10:10 (Mẹ đón)", "c": "conNho"}, {"id": "10:30–11:30_6", "time": "10:30–11:30", "title": "Ăn trưa, nghỉ", "c": "giaDinh"}, {"id": "13:30–14:00_7", "time": "13:30–14:00", "title": "Nghỉ ngơi", "c": "conNho"}, {"id": "14:00–15:00_8", "time": "14:00–15:00", "title": "Tự học buổi chiều", "c": "conNho"}, {"id": "15:00–16:00_9", "time": "15:00–16:00", "title": "Tự học buổi chiều", "c": "conNho"}, {"id": "16:00–16:30_10", "time": "16:00–16:30", "title": "Ở nhà nghỉ ngơi", "c": "conNho"}, {"id": "17:15–17:45_11", "time": "17:15–17:45", "title": "Ăn tối", "c": "giaDinh"}, {"id": "17:45–19:00_12", "time": "17:45–19:00", "title": "Sinh hoạt / nghỉ", "c": "giaDinh"}, {"id": "19:30–20:00_13", "time": "19:30–20:00", "title": "Tự học buổi tối", "c": "conNho"}, {"id": "20:00–21:00_14", "time": "20:00–21:00", "title": "Tự học / nghỉ ngơi", "c": "conNho"}, {"id": "21:00–21:30_15", "time": "21:00–21:30", "title": "Kiểm tra bài, chuẩn bị", "c": "conNho"}, {"id": "21:30–22:00_16", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}], [{"id": "06:00–06:30_0", "time": "06:00–06:30", "title": "Thức dậy, vệ sinh & chuẩn bị đồ dùng", "c": "giaDinh"}, {"id": "06:30–07:00_1", "time": "06:30–07:00", "title": "Ăn sáng", "c": "giaDinh"}, {"id": "07:00–08:00_2", "time": "07:00–08:00", "title": "Việc nhà chung / học tập", "c": "giaDinh"}, {"id": "08:00–09:00_3", "time": "08:00–09:00", "title": "Tự học buổi sáng", "c": "conNho"}, {"id": "09:00–10:00_4", "time": "09:00–10:00", "title": "Tự học buổi sáng", "c": "conNho"}, {"id": "10:00–10:30_5", "time": "10:00–10:30", "title": "Nghỉ / phụ việc nhà", "c": "giaDinh"}, {"id": "10:30–11:30_6", "time": "10:30–11:30", "title": "Ăn trưa", "c": "giaDinh"}, {"id": "11:30–12:15_7", "time": "11:30–12:15", "title": "Nghỉ trưa", "c": "giaDinh"}, {"id": "14:00–15:00_8", "time": "14:00–15:00", "title": "Nghỉ ngơi ở nhà", "c": "conNho"}, {"id": "15:00–16:00_9", "time": "15:00–16:00", "title": "Nghỉ ngơi ở nhà", "c": "conNho"}, {"id": "17:15–17:45_10", "time": "17:15–17:45", "title": "Chuẩn bị đi học thêm", "c": "conNho"}, {"id": "17:45–19:00_11", "time": "17:45–19:00", "title": "Học thêm (17:45–19:30)", "c": "conNho"}, {"id": "19:00–19:30_12", "time": "19:00–19:30", "title": "Học thêm (đến 19:30)", "c": "conNho"}, {"id": "19:30–20:00_13", "time": "19:30–20:00", "title": "Về nhà, ăn tối", "c": "giaDinh"}, {"id": "20:00–21:00_14", "time": "20:00–21:00", "title": "Nghỉ ngơi", "c": "conNho"}, {"id": "21:00–21:30_15", "time": "21:00–21:30", "title": "Kiểm tra bài", "c": "conNho"}, {"id": "21:30–22:00_16", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}], [{"id": "06:00–06:30_0", "time": "06:00–06:30", "title": "Thức dậy, vệ sinh & chuẩn bị đồ dùng", "c": "giaDinh"}, {"id": "06:30–07:00_1", "time": "06:30–07:00", "title": "Ăn sáng", "c": "giaDinh"}, {"id": "10:30–11:30_2", "time": "10:30–11:30", "title": "Ăn trưa / chuẩn bị", "c": "giaDinh"}, {"id": "11:30–12:15_3", "time": "11:30–12:15", "title": "Nghỉ trưa", "c": "giaDinh"}, {"id": "14:00–15:00_4", "time": "14:00–15:00", "title": "Tự học nhẹ / chuẩn bị tuần", "c": "conNho"}, {"id": "15:00–16:00_5", "time": "15:00–16:00", "title": "Tự học nhẹ / chuẩn bị tuần", "c": "conNho"}, {"id": "16:00–16:30_6", "time": "16:00–16:30", "title": "Sinh hoạt gia đình", "c": "giaDinh"}, {"id": "16:30–17:15_7", "time": "16:30–17:15", "title": "Đi dạo / hoạt động chung", "c": "giaDinh"}, {"id": "17:15–17:45_8", "time": "17:15–17:45", "title": "Phụ chuẩn bị bữa tối", "c": "giaDinh"}, {"id": "17:45–19:00_9", "time": "17:45–19:00", "title": "Ăn tối", "c": "giaDinh"}, {"id": "19:30–20:00_10", "time": "19:30–20:00", "title": "Học nhẹ buổi tối", "c": "conNho"}, {"id": "20:00–21:00_11", "time": "20:00–21:00", "title": "Sinh hoạt chung", "c": "giaDinh"}, {"id": "21:00–21:30_12", "time": "21:00–21:30", "title": "Chuẩn bị tuần mới", "c": "conNho"}, {"id": "21:30–22:00_13", "time": "21:30–22:00", "title": "Nghỉ, ngủ", "c": "giaDinh"}]]};
+
+const pad = n => String(n).padStart(2, '0');
+const dateKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseDate = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const dayIdxMon0 = d => (d.getDay() + 6) % 7;
+const mondayOf = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - dayIdxMon0(x)); return x; };
+const fmtVN = d => `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone = obj => JSON.parse(JSON.stringify(obj));
+
+function defaultState() {
+  return {
+    profiles: {
+      me: { name: 'Mẹ', sub: 'Dạy học · Chuyên môn · Điều phối gia đình', icon: '👩🏻‍🏫' },
+      conLon: { name: 'Con lớn', sub: 'Học chiều · Học thêm & Tự học tối', icon: '🧑🏻‍🎓' },
+      conNho: { name: 'Con nhỏ', sub: 'Học sáng & chiều · Rèn nề nếp', icon: '🧒🏻' }
+    },
+    settings: {
+      starThreshold: 80,
+      pin: '1234',
+      theme: 'light',
+      frame: 'full',
+      fontScale: 1
+    },
+    templates: clone(DEFAULT_TEMPLATES),
+    checks: {},
+    extras: {},
+    notes: {},
+    messages: [
+      {
+        id: 'welcome_1',
+        target: 'all',
+        text: 'Chào mừng cả nhà đến với Thời Gian Biểu Gia Đình! Hoàn thành ≥80% công việc trong ngày để nhận ngay 1 sao ⭐ nhé.',
+        date: fmtVN(new Date()),
+        read: false
+      },
+      {
+        id: 'support_tip',
+        target: 'me',
+        text: 'Lưu ý hai khung giờ cần sắp xếp hỗ trợ đưa đón trong tuần: Thứ Ba (16:20 đón bé nhỏ) và Thứ Sáu (17:15 đón con lớn).',
+        date: fmtVN(new Date()),
+        read: false
+      }
+    ]
+  };
+}
+
+let state = (() => {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    const def = defaultState();
+    return {
+      ...def,
+      ...parsed,
+      profiles: { ...def.profiles, ...(parsed.profiles || {}) },
+      settings: { ...def.settings, ...(parsed.settings || {}) },
+      templates: parsed.templates || def.templates,
+      checks: parsed.checks || {},
+      extras: parsed.extras || {},
+      notes: parsed.notes || {},
+      messages: Array.isArray(parsed.messages) ? parsed.messages : def.messages
+    };
+  } catch(_) {
+    return defaultState();
+  }
+})();
+
+let activeProfile = 'all';
+let activeTab = 'today';
+let selectedDateStr = dateKey(new Date());
+let achWeekStart = mondayOf(new Date());
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let weekFilter = 'all';
+let adminUnlocked = false;
+let toastTimer = null;
+
+function saveState() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    const badge = document.getElementById('saveBadge');
+    if (badge) {
+      badge.textContent = navigator.onLine ? '✓ Đã lưu' : '⚡ Ngoại tuyến · Đã lưu';
+      badge.classList.toggle('offline', !navigator.onLine);
+    }
+  } catch(e) {
+    showToast('Không thể lưu vào bộ nhớ thiết bị!');
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.style.display = 'none', 2800);
+}
+
+function startMinutes(timeStr) {
+  const m = String(timeStr || '').match(/(\d{1,2}):(\d{2})/);
+  return m ? Number(m[1]) * 60 + Number(m[2]) : 9999;
+}
+function endMinutes(timeStr) {
+  const ms = [...String(timeStr || '').matchAll(/(\d{1,2}):(\d{2})/g)];
+  if (ms.length >= 2) return Number(ms[1][1]) * 60 + Number(ms[1][2]);
+  if (ms.length === 1) return Number(ms[0][1]) * 60 + Number(ms[0][2]) + 30;
+  return 9999;
+}
+function getPeriod(timeStr) {
+  const sm = startMinutes(timeStr);
+  if (sm < 12 * 60 + 15) return 'sang';
+  if (sm < 17 * 60 + 45) return 'chieu';
+  return 'toi';
+}
+
+function getTasksForMemberDate(memberId, dStr) {
+  const dIdx = dayIdxMon0(parseDate(dStr));
+  const base = (state.templates[memberId] && state.templates[memberId][dIdx]) || [];
+  const ex = (state.extras[dStr] && state.extras[dStr][memberId]) || [];
+  return [
+    ...base.map(t => ({ ...t, member: memberId, isExtra: false })),
+    ...ex.map(t => ({ ...t, member: memberId, isExtra: true }))
+  ].sort((a, b) => startMinutes(a.time) - startMinutes(b.time));
+}
+
+function isTaskDone(dStr, memberId, taskId) {
+  return Boolean(state.checks[dStr] && state.checks[dStr][memberId] && state.checks[dStr][memberId][taskId]);
+}
+
+function toggleTaskDone(dStr, memberId, taskId) {
+  if (!state.checks[dStr]) state.checks[dStr] = {};
+  if (!state.checks[dStr][memberId]) state.checks[dStr][memberId] = {};
+  state.checks[dStr][memberId][taskId] = !state.checks[dStr][memberId][taskId];
+  saveState();
+}
+
+function getStatsForDate(profileId, dStr) {
+  const members = profileId === 'all' ? ['me', 'conLon', 'conNho'] : [profileId];
+  let total = 0, done = 0;
+  for (const m of members) {
+    const list = getTasksForMemberDate(m, dStr);
+    total += list.length;
+    for (const item of list) {
+      if (isTaskDone(dStr, m, item.id)) done++;
+    }
+  }
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  const star = total > 0 && pct >= (state.settings.starThreshold || 80);
+  return { total, done, pct, star };
+}
+
+function catLabel(c) {
+  if (c === 'me') return state.profiles.me.name;
+  if (c === 'conLon') return state.profiles.conLon.name;
+  if (c === 'conNho') return state.profiles.conNho.name;
+  return 'Gia đình / Đưa đón';
+}
+
+function applyVisualSettings() {
+  const s = state.settings;
+  const dark = s.theme === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  document.getElementById('themeBtn').textContent = dark ? '☀️' : '🌙';
+  document.getElementById('metaThemeColor').setAttribute('content', dark ? '#090b10' : '#f4f6fa');
+  document.getElementById('metaStatusBar').setAttribute('content', dark ? 'black-translucent' : 'default');
+
+  document.body.classList.remove('frame-tablet', 'frame-phone');
+  if (s.frame === 'tablet') document.body.classList.add('frame-tablet');
+  if (s.frame === 'phone') document.body.classList.add('frame-phone');
+  document.querySelectorAll('[data-frame]').forEach(b => b.classList.toggle('active', b.dataset.frame === s.frame));
+
+  document.documentElement.style.setProperty('--font-scale', String(s.fontScale || 1));
+  document.querySelectorAll('[data-font]').forEach(b => b.classList.toggle('active', Number(b.dataset.font) === Number(s.fontScale || 1)));
+}
+
+function renderHeader() {
+  document.querySelectorAll('[data-pname]').forEach(el => {
+    const k = el.dataset.pname;
+    if (state.profiles[k]) el.textContent = state.profiles[k].name;
+  });
+
+  const av = document.getElementById('activeAvatar');
+  const title = document.getElementById('activeTitle');
+  const sub = document.getElementById('activeSub');
+  const now = new Date();
+  const monthLabel = `Tháng ${now.getMonth()+1}/${now.getFullYear()}`;
+
+  av.className = 'avatar';
+  if (activeProfile === 'all') {
+    av.classList.add('p-all'); av.textContent = '👨‍👩‍👧‍👦';
+    title.textContent = `Gia đình – ${state.profiles.me.name} & Hai Con`;
+    sub.textContent = `${state.profiles.conLon.name} · ${state.profiles.conNho.name} · ${monthLabel}`;
+  } else {
+    const p = state.profiles[activeProfile];
+    av.classList.add(activeProfile === 'me' ? 'p-me' : activeProfile === 'conLon' ? 'p-lon' : 'p-nho');
+    av.textContent = p.icon;
+    title.textContent = p.name;
+    sub.textContent = `${p.sub} · ${monthLabel}`;
+  }
+
+  document.querySelectorAll('.prof-pill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.p === activeProfile);
+  });
+
+  const todayStats = getStatsForDate(activeProfile, dateKey(new Date()));
+  document.getElementById('tabRatioBadge').textContent = `${todayStats.done}/${todayStats.total}`;
+
+  const unread = state.messages.filter(m => !m.read && (activeProfile === 'all' || m.target === 'all' || m.target === activeProfile)).length;
+  const cnt = document.getElementById('inboxCount');
+  cnt.textContent = String(unread);
+  cnt.classList.toggle('zero', unread === 0);
+
+  const sel = document.getElementById('extraMember');
+  if (sel) {
+    sel.options[0].textContent = state.profiles.me.name;
+    sel.options[1].textContent = state.profiles.conLon.name;
+    sel.options[2].textContent = state.profiles.conNho.name;
+    if (activeProfile !== 'all') sel.value = activeProfile;
+  }
+}
+
+function renderLiveBanner() {
+  const now = new Date();
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const todayStr = dateKey(now);
+  const dIdx = dayIdxMon0(now);
+  document.getElementById('liveClock').textContent = `${DAY_NAMES[dIdx]} · ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+
+  const members = activeProfile === 'all' ? ['me', 'conLon', 'conNho'] : [activeProfile];
+  const allToday = [];
+  members.forEach(m => getTasksForMemberDate(m, todayStr).forEach(t => allToday.push(t)));
+  allToday.sort((a, b) => startMinutes(a.time) - startMinutes(b.time));
+
+  const currentItems = allToday.filter(t => mins >= startMinutes(t.time) && mins < endMinutes(t.time));
+  const nextItem = allToday.find(t => startMinutes(t.time) > mins);
+
+  const nowEl = document.getElementById('liveNowTitle');
+  const nextEl = document.getElementById('liveNextTitle');
+  if (currentItems.length) {
+    const summary = currentItems.map(x => activeProfile === 'all' ? `[${state.profiles[x.member].name}] ${x.title}` : x.title);
+    nowEl.textContent = `${currentItems[0].time} · ${summary.slice(0,2).join(' | ')}${summary.length > 2 ? '…' : ''}`;
+  } else if (mins < 5*60+30) {
+    nowEl.textContent = 'Giờ nghỉ ngơi sáng sớm (bắt đầu lịch lúc 05:30)';
+  } else {
+    nowEl.textContent = 'Đã hoàn thành khung giờ trong ngày — Nghỉ ngơi chuẩn bị cho ngày mai';
+  }
+  nextEl.textContent = nextItem ? `Tiếp theo (${nextItem.time}): ${activeProfile === 'all' ? state.profiles[nextItem.member].name + ' – ' : ''}${nextItem.title}` : '';
+
+  const selDIdx = dayIdxMon0(parseDate(selectedDateStr));
+  const supEl = document.getElementById('supportBanner');
+  if (selDIdx === 1) {
+    supEl.innerHTML = '<span>⚠️ <strong>Nhắc hỗ trợ Thứ Ba:</strong> 16:20 đón bé nhỏ (cần sắp xếp người hỗ trợ).</span><button type="button" class="btn-soft" id="supIcsQuick">📆 Tạo nhắc iPhone</button>';
+    supEl.classList.remove('hidden');
+    document.getElementById('supIcsQuick').onclick = () => exportPickupIcs();
+  } else if (selDIdx === 4) {
+    supEl.innerHTML = '<span>⚠️ <strong>Nhắc hỗ trợ Thứ Sáu:</strong> 17:15 đón con lớn (cần sắp xếp người hỗ trợ).</span><button type="button" class="btn-soft" id="supIcsQuick">📆 Tạo nhắc iPhone</button>';
+    supEl.classList.remove('hidden');
+    document.getElementById('supIcsQuick').onclick = () => exportPickupIcs();
+  } else {
+    supEl.classList.add('hidden');
+  }
+}
+
+function renderTodayTab() {
+  renderLiveBanner();
+  const dObj = parseDate(selectedDateStr);
+  const dIdx = dayIdxMon0(dObj);
+  const isToday = selectedDateStr === dateKey(new Date());
+  document.getElementById('datePicker').value = selectedDateStr;
+  document.getElementById('selectedDayLabel').textContent = `${DAY_NAMES[dIdx]} · ${fmtVN(dObj)}${isToday ? ' (Hôm nay)' : ''}`;
+
+  const st = getStatsForDate(activeProfile, selectedDateStr);
+  const thresh = state.settings.starThreshold || 80;
+  document.getElementById('todayProgTitle').textContent = `Tiến độ ngày ${fmtVN(dObj)}: ${st.done}/${st.total} (${st.pct}%)`;
+  const needMore = Math.max(0, Math.ceil(st.total * thresh / 100) - st.done);
+  document.getElementById('todayProgSub').textContent = st.star
+    ? `Tuyệt vời! Đã vượt mốc ${thresh}% để đạt thưởng sao hôm nay.`
+    : (st.total ? `Cần hoàn thành thêm ${needMore} việc nữa để đạt mốc ≥${thresh}% (1 sao ⭐).` : 'Chưa có đầu việc.');
+
+  const pill = document.getElementById('todayStarPill');
+  pill.textContent = st.star ? '⭐ Đạt 1 sao!' : `Mốc ≥${thresh}% = 1 ⭐`;
+  pill.classList.toggle('earned', st.star);
+
+  const fill = document.getElementById('todayBarFill');
+  fill.style.width = st.pct + '%';
+  fill.classList.toggle('high', st.star);
+  fill.classList.toggle('zero', st.pct === 0);
+
+  const strip = document.getElementById('familyMiniStrip');
+  if (activeProfile === 'all') {
+    strip.classList.remove('hidden');
+    strip.replaceChildren();
+    [['me', 'var(--c-me)'], ['conLon', 'var(--c-lon)'], ['conNho', 'var(--c-nho)']].forEach(([m, color]) => {
+      const ms = getStatsForDate(m, selectedDateStr);
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'fam-mini-card';
+      card.innerHTML = `<div class="fam-mini-top"><span>${state.profiles[m].icon} ${esc(state.profiles[m].name)}</span><span style="color:${color}">${ms.done}/${ms.total} (${ms.pct}%)${ms.star?' ⭐':''}</span></div><div class="bar-track" style="height:6px"><div class="bar-fill" style="width:${ms.pct}%;background:${color}"></div></div>`;
+      card.onclick = () => { activeProfile = m; renderAll(); };
+      strip.appendChild(card);
+    });
+  } else {
+    strip.classList.add('hidden');
+  }
+
+  const cont = document.getElementById('checklistContainer');
+  cont.replaceChildren();
+  const members = activeProfile === 'all' ? ['me', 'conLon', 'conNho'] : [activeProfile];
+  const allItems = [];
+  members.forEach(m => getTasksForMemberDate(m, selectedDateStr).forEach(t => allItems.push(t)));
+  allItems.sort((a, b) => startMinutes(a.time) - startMinutes(b.time));
+
+  const now = new Date();
+  const nowMins = now.getHours() * 60 + now.getMinutes();
+
+  const periods = [
+    ['sang', '☀️ Buổi Sáng (05:30 – 12:15)'],
+    ['chieu', '🌤️ Buổi Chiều (12:15 – 17:45)'],
+    ['toi', '🌙 Buổi Tối (17:45 – 22:00)']
+  ];
+
+  periods.forEach(([pkey, plabel]) => {
+    const list = allItems.filter(it => getPeriod(it.time) === pkey);
+    if (!list.length) return;
+    const pDone = list.filter(it => isTaskDone(selectedDateStr, it.member, it.id)).length;
+    const ph = document.createElement('div');
+    ph.className = 'period-head';
+    ph.innerHTML = `<span>${plabel}</span><span>${pDone}/${list.length}</span>`;
+    cont.appendChild(ph);
+
+    const ul = document.createElement('div');
+    ul.className = 'task-list';
+    list.forEach(it => {
+      const done = isTaskDone(selectedDateStr, it.member, it.id);
+      const isNow = isToday && nowMins >= startMinutes(it.time) && nowMins < endMinutes(it.time);
+      const row = document.createElement('div');
+      row.className = `task-item cat-${it.c}${done ? ' done' : ''}${isNow ? ' is-now' : ''}`;
+      if (isNow) row.dataset.isNow = '1';
+
+      const whoBadge = activeProfile === 'all'
+        ? `<span class="cat-tag cat-${it.member}">${esc(state.profiles[it.member].name)}</span>`
+        : `<span class="cat-tag cat-${it.c}">${esc(catLabel(it.c))}</span>`;
+
+      row.innerHTML = `
+        <div class="check-circle" aria-hidden="true">${done ? '✓' : ''}</div>
+        <div class="task-body">
+          <div class="task-meta-line">
+            <span class="time-chip">${esc(it.time)}</span>
+            ${whoBadge}
+            ${it.s ? '<span class="support-tag">⚠️ Cần hỗ trợ</span>' : ''}
+            ${isNow ? '<span class="now-tag">ĐANG DIỄN RA</span>' : ''}
+          </div>
+          <div class="task-title">${esc(it.title)}</div>
+        </div>
+        <div>${it.isExtra ? '<button type="button" class="del-extra-btn" title="Xóa việc phát sinh">✕</button>' : ''}</div>
+      `;
+
+      row.addEventListener('click', e => {
+        if (e.target.closest('.del-extra-btn')) {
+          const arr = (state.extras[selectedDateStr] && state.extras[selectedDateStr][it.member]) || [];
+          state.extras[selectedDateStr][it.member] = arr.filter(x => x.id !== it.id);
+          saveState(); renderAll(); showToast('Đã xóa công việc phát sinh.');
+          return;
+        }
+        toggleTaskDone(selectedDateStr, it.member, it.id);
+        renderAll();
+      });
+      ul.appendChild(row);
+    });
+    cont.appendChild(ul);
+  });
+
+  const noteKeyMember = activeProfile === 'all' ? 'me' : activeProfile;
+  document.getElementById('noteWhoBadge').textContent = `Hồ sơ: ${state.profiles[noteKeyMember].name} · ${fmtVN(dObj)}`;
+  const rec = (state.notes[selectedDateStr] && state.notes[selectedDateStr][noteKeyMember]) || { score: '', note: '' };
+  document.getElementById('dailyScoreInput').value = rec.score || '';
+  document.getElementById('dailyNoteInput').value = rec.note || '';
+}
+
+function saveDailyNote() {
+  const m = activeProfile === 'all' ? 'me' : activeProfile;
+  if (!state.notes[selectedDateStr]) state.notes[selectedDateStr] = {};
+  state.notes[selectedDateStr][m] = {
+    score: document.getElementById('dailyScoreInput').value,
+    note: document.getElementById('dailyNoteInput').value
+  };
+  saveState();
+}
+document.getElementById('dailyScoreInput').addEventListener('input', saveDailyNote);
+document.getElementById('dailyNoteInput').addEventListener('input', saveDailyNote);
+
+function renderWeekTab() {
+  const tbl = document.getElementById('familyWeekTable');
+  const wkStart = mondayOf(parseDate(selectedDateStr));
+  let html = '<thead><tr><th>Khung giờ</th>';
+  for (let i = 0; i < 7; i++) {
+    const dt = new Date(wkStart); dt.setDate(dt.getDate() + i);
+    const isT = dateKey(dt) === dateKey(new Date());
+    html += `<th class="${isT ? 'col-today' : ''}">${DAY_NAMES[i]}<div style="font-size:0.7rem;font-weight:500;opacity:.85">${pad(dt.getDate())}/${pad(dt.getMonth()+1)}</div></th>`;
+  }
+  html += '</tr></thead><tbody>';
+
+  DEFAULT_GRID.forEach(([timeSlot, cells]) => {
+    html += `<tr><td class="time-col">${esc(timeSlot)}</td>`;
+    cells.forEach((cell, dIdx) => {
+      const dt = new Date(wkStart); dt.setDate(dt.getDate() + dIdx);
+      const dk = dateKey(dt);
+      const dim = weekFilter !== 'all' && cell.c !== weekFilter;
+      html += `<td class="cell-${cell.c} cell-clickable${dim ? ' cell-dim' : ''}${cell.s ? ' cell-support' : ''}" data-jump-date="${dk}">${esc(cell.t)}${cell.s ? '<div style="font-size:0.68rem;color:var(--c-danger);margin-top:2px">⚠️ Cần hỗ trợ</div>' : ''}</td>`;
+    });
+    html += '</tr>';
+  });
+  html += '</tbody>';
+  tbl.innerHTML = html;
+
+  tbl.querySelectorAll('td[data-jump-date]').forEach(td => {
+    td.addEventListener('click', () => {
+      selectedDateStr = td.dataset.jumpDate;
+      switchTab('today');
+      showToast(`Đã mở lịch ngày ${fmtVN(parseDate(selectedDateStr))}`);
+    });
+  });
+}
+
+function renderAchieveTab() {
+  const thresh = state.settings.starThreshold || 80;
+  const wkEnd = new Date(achWeekStart); wkEnd.setDate(wkEnd.getDate() + 6);
+  document.getElementById('achWeekLabel').textContent = `${pad(achWeekStart.getDate())}/${pad(achWeekStart.getMonth()+1)} – ${pad(wkEnd.getDate())}/${pad(wkEnd.getMonth()+1)}`;
+
+  const barsEl = document.getElementById('weekProgressBars');
+  barsEl.replaceChildren();
+  for (let i = 0; i < 7; i++) {
+    const dt = new Date(achWeekStart); dt.setDate(dt.getDate() + i);
+    const dk = dateKey(dt);
+    const st = getStatsForDate(activeProfile, dk);
+    const row = document.createElement('div');
+    row.className = 'wp-row';
+    const isToday = dk === dateKey(new Date());
+    row.innerHTML = `
+      <div class="wp-top">
+        <span>${DAY_NAMES[i]} <span style="font-size:0.74rem;color:var(--muted);font-weight:500">${pad(dt.getDate())}/${pad(dt.getMonth()+1)}${isToday ? ' · Hôm nay' : ''}</span></span>
+        <span class="wp-val">${st.done}/${st.total} (${st.pct}%)${st.star ? ' ⭐' : ''}</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill${st.star ? ' high' : st.pct === 0 ? ' zero' : ''}" style="width:${st.pct}%"></div></div>
+    `;
+    row.onclick = () => openDayModal(dk);
+    barsEl.appendChild(row);
+  }
+
+  document.getElementById('calMonthTitle').textContent = `🌟 Tháng ${calMonth + 1}/${calYear}`;
+  document.getElementById('starCalTip').textContent = `💡 Bấm vào từng ngày để xem chi tiết việc đã làm & điểm kiểm tra (≥${thresh}% = 1 sao ⭐).`;
+
+  const grid = document.getElementById('starCalGrid');
+  grid.replaceChildren();
+  const firstDay = new Date(calYear, calMonth, 1);
+  const daysInM = new Date(calYear, calMonth + 1, 0).getDate();
+  const offset = dayIdxMon0(firstDay);
+  const todayStr = dateKey(new Date());
+  let monthStars = 0;
+
+  for (let e = 0; e < offset; e++) {
+    const sp = document.createElement('div');
+    sp.className = 'cal-cell empty';
+    grid.appendChild(sp);
+  }
+  for (let day = 1; day <= daysInM; day++) {
+    const dt = new Date(calYear, calMonth, day);
+    const dk = dateKey(dt);
+    const st = getStatsForDate(activeProfile, dk);
+    if (st.star) monthStars++;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cal-cell' + (st.star ? ' star-day' : st.done > 0 ? ' has-progress' : '') + (dk === todayStr ? ' is-today' : '');
+    btn.innerHTML = st.star ? `${day}★` : String(day);
+    btn.title = `${fmtVN(dt)}: ${st.done}/${st.total} (${st.pct}%)`;
+    btn.onclick = () => openDayModal(dk);
+    grid.appendChild(btn);
+  }
+  const starBadge = document.getElementById('calMonthStars');
+  starBadge.textContent = `${monthStars} sao ⭐`;
+  starBadge.classList.toggle('earned', monthStars > 0);
+
+  const cmp = document.getElementById('familyCompareGrid');
+  cmp.replaceChildren();
+  [['me', 'var(--c-me)'], ['conLon', 'var(--c-lon)'], ['conNho', 'var(--c-nho)']].forEach(([m, color]) => {
+    let wDone = 0, wTotal = 0, mStars = 0;
+    for (let i = 0; i < 7; i++) {
+      const dt = new Date(achWeekStart); dt.setDate(dt.getDate() + i);
+      const st = getStatsForDate(m, dateKey(dt));
+      wDone += st.done; wTotal += st.total;
+    }
+    for (let day = 1; day <= daysInM; day++) {
+      if (getStatsForDate(m, dateKey(new Date(calYear, calMonth, day))).star) mStars++;
+    }
+    const wpct = wTotal ? Math.round((wDone / wTotal) * 100) : 0;
+    const card = document.createElement('div');
+    card.className = 'cmp-card';
+    card.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <strong>${state.profiles[m].icon} ${esc(state.profiles[m].name)}</strong>
+        <span class="star-pill${mStars ? ' earned' : ''}" style="padding:2px 8px;font-size:0.72rem">${mStars} ⭐</span>
+      </div>
+      <div style="font-size:0.82rem;color:var(--muted);margin-bottom:6px">Tuần này: <strong style="color:${color}">${wDone}/${wTotal} (${wpct}%)</strong></div>
+      <div class="bar-track" style="height:8px"><div class="bar-fill" style="width:${wpct}%;background:${color}"></div></div>
+    `;
+    cmp.appendChild(card);
+  });
+}
+
+function openDayModal(dStr) {
+  const dt = parseDate(dStr);
+  const st = getStatsForDate(activeProfile, dStr);
+  const modal = document.getElementById('modalBackdrop');
+  document.getElementById('modalTitle').textContent = `📅 ${DAY_NAMES[dayIdxMon0(dt)]}, ${fmtVN(dt)} — ${st.pct}%${st.star ? ' ⭐' : ''}`;
+
+  const members = activeProfile === 'all' ? ['me', 'conLon', 'conNho'] : [activeProfile];
+  let html = '';
+  members.forEach(m => {
+    const ms = getStatsForDate(m, dStr);
+    const rec = (state.notes[dStr] && state.notes[dStr][m]) || {};
+    const tasks = getTasksForMemberDate(m, dStr);
+    html += `<div style="margin-bottom:14px;padding:12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)">`;
+    html += `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><strong>${state.profiles[m].icon} ${esc(state.profiles[m].name)}</strong><strong>${ms.done}/${ms.total} (${ms.pct}%)${ms.star?' ⭐':''}</strong></div>`;
+    if (rec.score || rec.note) {
+      html += `<div style="font-size:0.82rem;padding:7px 10px;border-radius:9px;background:var(--surface);margin-bottom:8px;border:1px solid var(--line)">`;
+      if (rec.score) html += `<div>🎯 <strong>Điểm kiểm tra:</strong> ${esc(rec.score)}</div>`;
+      if (rec.note) html += `<div>📝 <strong>Ghi chú:</strong> ${esc(rec.note)}</div>`;
+      html += `</div>`;
+    }
+    html += `<div style="display:grid;gap:4px;font-size:0.82rem">`;
+    tasks.forEach(t => {
+      const done = isTaskDone(dStr, m, t.id);
+      html += `<div style="display:flex;gap:7px;align-items:flex-start;opacity:${done ? '1' : '.65'}"><span>${done ? '✅' : '⬜'}</span><span><strong>${esc(t.time)}</strong> ${esc(t.title)}</span></div>`;
+    });
+    html += `</div></div>`;
+  });
+  html += `<div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="modalGoDayBtn" class="btn-primary">Mở ngày này để đánh dấu</button></div>`;
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modalGoDayBtn').onclick = () => {
+    modal.classList.add('hidden');
+    selectedDateStr = dStr;
+    switchTab('today');
+  };
+  modal.classList.remove('hidden');
+}
+
+function openInboxModal() {
+  const modal = document.getElementById('modalBackdrop');
+  document.getElementById('modalTitle').textContent = '📬 Hộp thư & Nhắc nhở gia đình';
+  const relevant = state.messages.filter(m => activeProfile === 'all' || m.target === 'all' || m.target === activeProfile);
+  let html = '';
+  if (!relevant.length) {
+    html = '<p style="color:var(--muted);text-align:center">Chưa có tin nhắn nào.</p>';
+  } else {
+    relevant.slice().reverse().forEach(m => {
+      const targetName = m.target === 'all' ? 'Cả nhà' : (state.profiles[m.target] ? state.profiles[m.target].name : m.target);
+      html += `<div class="msg-item${!m.read ? ' unread' : ''}">
+        <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--muted);margin-bottom:4px">
+          <span>Gửi tới: <strong>${esc(targetName)}</strong></span>
+          <span>${esc(m.date)}</span>
+        </div>
+        <div style="font-size:0.88rem">${esc(m.text)}</div>
+      </div>`;
+      m.read = true;
+    });
+    saveState();
+    renderHeader();
+  }
+  document.getElementById('modalBody').innerHTML = html;
+  modal.classList.remove('hidden');
+}
+
+function renderAdminTab() {
+  document.getElementById('adminLockBox').classList.toggle('hidden', adminUnlocked);
+  document.getElementById('adminContent').classList.toggle('hidden', !adminUnlocked);
+  if (!adminUnlocked) return;
+
+  document.getElementById('cfgMeName').value = state.profiles.me.name;
+  document.getElementById('cfgMeSub').value = state.profiles.me.sub;
+  document.getElementById('cfgLonName').value = state.profiles.conLon.name;
+  document.getElementById('cfgLonSub').value = state.profiles.conLon.sub;
+  document.getElementById('cfgNhoName').value = state.profiles.conNho.name;
+  document.getElementById('cfgNhoSub').value = state.profiles.conNho.sub;
+  document.getElementById('cfgStarPct').value = state.settings.starThreshold || 80;
+  document.getElementById('cfgPin').value = state.settings.pin || '1234';
+
+  const msgSel = document.getElementById('msgTarget');
+  msgSel.options[1].textContent = state.profiles.conLon.name;
+  msgSel.options[2].textContent = state.profiles.conNho.name;
+  msgSel.options[3].textContent = 'Nhắc ' + state.profiles.me.name;
+
+  const edM = document.getElementById('editMemberSel');
+  edM.options[0].textContent = state.profiles.me.name;
+  edM.options[1].textContent = state.profiles.conLon.name;
+  edM.options[2].textContent = state.profiles.conNho.name;
+
+  renderTemplateEditor();
+}
+
+function renderTemplateEditor() {
+  const m = document.getElementById('editMemberSel').value;
+  const d = Number(document.getElementById('editDaySel').value);
+  const list = (state.templates[m] && state.templates[m][d]) || [];
+  const box = document.getElementById('templateEditorList');
+  box.replaceChildren();
+  list.forEach((it, idx) => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:grid;grid-template-columns:115px 1fr 120px auto;gap:6px;align-items:center';
+    row.innerHTML = `
+      <input type="text" class="field-input" value="${esc(it.time)}" data-f="time" style="min-height:38px;padding:6px 8px">
+      <input type="text" class="field-input" value="${esc(it.title)}" data-f="title" style="min-height:38px;padding:6px 8px">
+      <select class="field-input" data-f="c" style="min-height:38px;padding:6px 8px">
+        <option value="me"${it.c==='me'?' selected':''}>Mẹ</option>
+        <option value="conLon"${it.c==='conLon'?' selected':''}>Con lớn</option>
+        <option value="conNho"${it.c==='conNho'?' selected':''}>Con nhỏ</option>
+        <option value="giaDinh"${it.c==='giaDinh'?' selected':''}>Gia đình</option>
+      </select>
+      <button type="button" class="btn-soft" data-del="1" style="color:var(--c-danger);padding:6px 10px">✕</button>
+    `;
+    row.querySelectorAll('input,select').forEach(inp => {
+      inp.addEventListener('change', () => {
+        it[inp.dataset.f] = inp.value;
+        saveState(); renderAll();
+      });
+    });
+    row.querySelector('[data-del]').onclick = () => {
+      list.splice(idx, 1);
+      saveState(); renderTemplateEditor(); renderHeader();
+    };
+    box.appendChild(row);
+  });
+}
+
+async function shareOrDownload(blob, filename, mime, title) {
+  try {
+    const file = new File([blob], filename, { type: mime });
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title });
+      return;
+    }
+  } catch(err) { if (err.name === 'AbortError') return; }
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+  showToast('Đã tải tệp xuống thiết bị.');
+}
+
+function wrapLines(ctx, text, maxW) {
+  const words = String(text || '').split(/\s+/);
+  const out = []; let line = '';
+  for (const w of words) {
+    const test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width <= maxW) line = test;
+    else { if (line) out.push(line); line = w; }
+  }
+  if (line) out.push(line);
+  return out.length ? out : [''];
+}
+
+async function exportWeekPng() {
+  const W = 1600, padX = 36, padTop = 32, headerH = 110, thH = 44;
+  const colW = [148, 197, 197, 197, 197, 197, 197, 198];
+  const mCanvas = document.createElement('canvas');
+  const mCtx = mCanvas.getContext('2d');
+  mCtx.font = '500 17px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+
+  const rowHeights = DEFAULT_GRID.map(([ts, cells]) => {
+    let maxL = 1;
+    cells.forEach((c, i) => {
+      const ls = wrapLines(mCtx, c.t, colW[i+1] - 16);
+      if (ls.length > maxL) maxL = ls.length;
+    });
+    return Math.max(40, maxL * 22 + 16);
+  });
+  const H = padTop + headerH + 16 + thH + rowHeights.reduce((a,b)=>a+b,0) + 46;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#f4f6fa'; ctx.fillRect(0, 0, W, H);
+  const grad = ctx.createLinearGradient(padX, padTop, W - padX, padTop + headerH);
+  grad.addColorStop(0, '#0b2545'); grad.addColorStop(1, '#0a7aff');
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(padX, padTop, W - padX*2, headerH, 18);
+  else ctx.rect(padX, padTop, W - padX*2, headerH);
+  ctx.fill();
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 30px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+  ctx.textBaseline = 'top';
+  ctx.fillText(`THỜI GIAN BIỂU GIA ĐÌNH – ${state.profiles.me.name.toUpperCase()} & HAI CON`, padX + 26, padTop + 20);
+  ctx.font = '500 18px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,0.9)';
+  ctx.fillText(`Màu: ${state.profiles.me.name} = Xanh dương  |  ${state.profiles.conLon.name} = Tím  |  ${state.profiles.conNho.name} = Xanh lá  |  Gia đình / Đưa đón = Vàng`, padX + 26, padTop + 66);
+
+  const tblY = padTop + headerH + 16;
+  const fills = { me:'#e8f2ff', conLon:'#f3edff', conNho:'#eaf9ef', giaDinh:'#fff7e0' };
+  const heads = ['Khung giờ', ...DAY_NAMES];
+  let cx = padX;
+  ctx.fillStyle = '#e2e8f0';
+  ctx.fillRect(padX, tblY, W - padX*2, thH);
+  ctx.fillStyle = '#0f172a';
+  ctx.font = '700 17px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  heads.forEach((h, i) => {
+    ctx.strokeStyle = '#cbd5e1'; ctx.strokeRect(cx, tblY, colW[i], thH);
+    ctx.fillText(h, cx + colW[i]/2, tblY + thH/2);
+    cx += colW[i];
+  });
+
+  let cy = tblY + thH;
+  DEFAULT_GRID.forEach(([ts, cells], ri) => {
+    const rh = rowHeights[ri];
+    let x = padX;
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(x, cy, colW[0], rh);
+    ctx.strokeStyle = '#cbd5e1'; ctx.strokeRect(x, cy, colW[0], rh);
+    ctx.fillStyle = '#0f172a'; ctx.font = '700 16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(ts, x + colW[0]/2, cy + rh/2);
+    x += colW[0];
+
+    cells.forEach((cell, ci) => {
+      ctx.fillStyle = fills[cell.c] || '#fff';
+      ctx.fillRect(x, cy, colW[ci+1], rh);
+      ctx.strokeStyle = cell.s ? '#dc2626' : '#cbd5e1';
+      ctx.lineWidth = cell.s ? 2.5 : 1;
+      ctx.strokeRect(x + (cell.s?1:0), cy + (cell.s?1:0), colW[ci+1] - (cell.s?2:0), rh - (cell.s?2:0));
+      ctx.lineWidth = 1;
+
+      ctx.fillStyle = cell.s ? '#b91c1c' : '#1e293b';
+      ctx.font = (cell.s ? '700 ' : '500 ') + '16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+      const ls = wrapLines(ctx, cell.t, colW[ci+1] - 16);
+      const blockH = ls.length * 21;
+      ls.forEach((ln, li) => {
+        ctx.fillText(ln, x + colW[ci+1]/2, cy + (rh - blockH)/2 + li*21 + 10);
+      });
+      x += colW[ci+1];
+    });
+    cy += rh;
+  });
+
+  const blob = await new Promise(res => canvas.toBlob(res, 'image/png', 1));
+  if (blob) await shareOrDownload(blob, `Thoi_gian_bieu_gia_dinh_${dateKey(new Date())}.png`, 'image/png', 'Thời gian biểu gia đình');
+}
+
+async function exportPickupIcs() {
+  const wk = mondayOf(parseDate(selectedDateStr));
+  const now = new Date();
+  const stamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth()+1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}00Z`;
+  const lines = [
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Thoi Gian Bieu Gia Dinh//iOS//VI',
+    'CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Đưa đón & Học thêm Gia đình','X-WR-TIMEZONE:Asia/Ho_Chi_Minh'
+  ];
+  const keywords = /đưa|đón|học thêm/i;
+  let count = 0;
+  for (let d = 0; d < 7; d++) {
+    const dt = new Date(wk); dt.setDate(dt.getDate() + d);
+    const dk = dateKey(dt);
+    DEFAULT_GRID.forEach(([slot, cells], idx) => {
+      const cell = cells[d];
+      if (!keywords.test(cell.t)) return;
+      const sm = startMinutes(slot), em = endMinutes(slot);
+      const sh = Math.floor(sm/60), smin = sm%60, eh = Math.floor(em/60), emin = em%60;
+      const dtStart = `${dt.getFullYear()}${pad(dt.getMonth()+1)}${pad(dt.getDate())}T${pad(sh)}${pad(smin)}00`;
+      const dtEnd = `${dt.getFullYear()}${pad(dt.getMonth()+1)}${pad(dt.getDate())}T${pad(eh)}${pad(emin)}00`;
+      count++;
+      lines.push(
+        'BEGIN:VEVENT',
+        `UID:gd-${dk}-${idx}@giadinh.pro`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART;TZID=Asia/Ho_Chi_Minh:${dtStart}`,
+        `DTEND;TZID=Asia/Ho_Chi_Minh:${dtEnd}`,
+        `SUMMARY:${(cell.s ? '⚠️ ' : '') + cell.t.replace(/,/g,'\\,')}`,
+        'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:Nhắc lịch đưa đón gia đình (trước 15 phút)','END:VALARM',
+        'END:VEVENT'
+      );
+    });
+  }
+  lines.push('END:VCALENDAR');
+  const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+  await shareOrDownload(blob, `Nhac_dua_don_tuan_${dateKey(wk)}.ics`, 'text/calendar', 'Nhắc đưa đón gia đình');
+  showToast(`Đã xuất ${count} mốc đưa đón & học thêm vào Lịch iPhone (.ics)`);
+}
+
+function switchTab(t) {
+  activeTab = t;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+  ['today','week','achieve','admin'].forEach(name => {
+    document.getElementById('tab-' + name).classList.toggle('hidden', name !== t);
+  });
+  renderAll();
+}
+
+function renderAll() {
+  renderHeader();
+  if (activeTab === 'today') renderTodayTab();
+  else if (activeTab === 'week') renderWeekTab();
+  else if (activeTab === 'achieve') renderAchieveTab();
+  else if (activeTab === 'admin') renderAdminTab();
+}
+
+document.querySelectorAll('.prof-pill').forEach(btn => {
+  btn.addEventListener('click', () => { activeProfile = btn.dataset.p; renderAll(); });
+});
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+document.querySelectorAll('[data-frame]').forEach(btn => {
+  btn.addEventListener('click', () => { state.settings.frame = btn.dataset.frame; applyVisualSettings(); saveState(); });
+});
+document.querySelectorAll('[data-font]').forEach(btn => {
+  btn.addEventListener('click', () => { state.settings.fontScale = Number(btn.dataset.font); applyVisualSettings(); saveState(); });
+});
+document.getElementById('themeBtn').addEventListener('click', () => {
+  state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
+  applyVisualSettings(); saveState();
+});
+document.getElementById('refreshBtn').addEventListener('click', () => {
+  renderAll(); showToast('Đã cập nhật trạng thái mới nhất.');
+});
+document.getElementById('inboxBtn').addEventListener('click', openInboxModal);
+document.getElementById('modalCloseBtn').addEventListener('click', () => document.getElementById('modalBackdrop').classList.add('hidden'));
+document.getElementById('modalBackdrop').addEventListener('click', e => {
+  if (e.target.id === 'modalBackdrop') e.currentTarget.classList.add('hidden');
+});
+
+document.getElementById('prevDayBtn').addEventListener('click', () => {
+  const d = parseDate(selectedDateStr); d.setDate(d.getDate() - 1); selectedDateStr = dateKey(d); renderAll();
+});
+document.getElementById('nextDayBtn').addEventListener('click', () => {
+  const d = parseDate(selectedDateStr); d.setDate(d.getDate() + 1); selectedDateStr = dateKey(d); renderAll();
+});
+document.getElementById('goTodayBtn').addEventListener('click', () => {
+  selectedDateStr = dateKey(new Date()); renderAll();
+});
+document.getElementById('datePicker').addEventListener('change', e => {
+  if (e.target.value) { selectedDateStr = e.target.value; renderAll(); }
+});
+document.getElementById('btnJumpNow').addEventListener('click', () => {
+  selectedDateStr = dateKey(new Date());
+  renderTodayTab();
+  const target = document.querySelector('[data-is-now="1"]');
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  else showToast('Hiện đang ở ngoài khung giờ 05:30–22:00.');
+});
+
+document.getElementById('openAddExtraBtn').addEventListener('click', () => {
+  document.getElementById('addExtraBox').classList.toggle('hidden');
+});
+document.getElementById('cancelExtraBtn').addEventListener('click', () => {
+  document.getElementById('addExtraBox').classList.add('hidden');
+});
+document.getElementById('saveExtraBtn').addEventListener('click', () => {
+  const time = document.getElementById('extraTime').value.trim() || '18:00';
+  const title = document.getElementById('extraTitle').value.trim();
+  const member = document.getElementById('extraMember').value;
+  if (!title) { showToast('Vui lòng nhập nội dung công việc.'); return; }
+  if (!state.extras[selectedDateStr]) state.extras[selectedDateStr] = {};
+  if (!state.extras[selectedDateStr][member]) state.extras[selectedDateStr][member] = [];
+  state.extras[selectedDateStr][member].push({ id: 'ex_' + Date.now(), time, title, c: member });
+  document.getElementById('extraTitle').value = '';
+  document.getElementById('addExtraBox').classList.add('hidden');
+  saveState(); renderAll(); showToast('Đã thêm công việc phát sinh.');
+});
+
+document.getElementById('markAllDoneBtn').addEventListener('click', () => {
+  if (!confirm('Đánh dấu hoàn thành tất cả công việc ngày đang chọn?')) return;
+  const members = activeProfile === 'all' ? ['me','conLon','conNho'] : [activeProfile];
+  if (!state.checks[selectedDateStr]) state.checks[selectedDateStr] = {};
+  members.forEach(m => {
+    if (!state.checks[selectedDateStr][m]) state.checks[selectedDateStr][m] = {};
+    getTasksForMemberDate(m, selectedDateStr).forEach(t => { state.checks[selectedDateStr][m][t.id] = true; });
+  });
+  saveState(); renderAll(); showToast('Đã đánh dấu hoàn thành tất cả! ⭐');
+});
+
+document.querySelectorAll('[data-wf]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    weekFilter = btn.dataset.wf;
+    document.querySelectorAll('[data-wf]').forEach(b => b.classList.toggle('active', b === btn));
+    renderWeekTab();
+  });
+});
+document.getElementById('exportWeekPngBtn').addEventListener('click', exportWeekPng);
+document.getElementById('exportPickupIcsBtn').addEventListener('click', exportPickupIcs);
+
+document.getElementById('achPrevWeek').addEventListener('click', () => { achWeekStart.setDate(achWeekStart.getDate() - 7); renderAchieveTab(); });
+document.getElementById('achNextWeek').addEventListener('click', () => { achWeekStart.setDate(achWeekStart.getDate() + 7); renderAchieveTab(); });
+document.getElementById('calPrevMonth').addEventListener('click', () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderAchieveTab(); });
+document.getElementById('calNextMonth').addEventListener('click', () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderAchieveTab(); });
+
+function tryUnlock() {
+  const pin = document.getElementById('pinInput').value.trim();
+  if (pin === (state.settings.pin || '1234')) {
+    adminUnlocked = true;
+    document.getElementById('pinInput').value = '';
+    renderAdminTab();
+    showToast('Đã mở khóa khu vực Ba Mẹ.');
+  } else {
+    showToast('Mã PIN chưa đúng (mặc định là 1234).');
+  }
+}
+document.getElementById('pinUnlockBtn').addEventListener('click', tryUnlock);
+document.getElementById('pinInput').addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
+document.getElementById('adminLockNowBtn').addEventListener('click', () => { adminUnlocked = false; renderAdminTab(); });
+
+document.getElementById('saveProfileCfgBtn').addEventListener('click', () => {
+  state.profiles.me.name = document.getElementById('cfgMeName').value.trim() || 'Mẹ';
+  state.profiles.me.sub = document.getElementById('cfgMeSub').value.trim();
+  state.profiles.conLon.name = document.getElementById('cfgLonName').value.trim() || 'Con lớn';
+  state.profiles.conLon.sub = document.getElementById('cfgLonSub').value.trim();
+  state.profiles.conNho.name = document.getElementById('cfgNhoName').value.trim() || 'Con nhỏ';
+  state.profiles.conNho.sub = document.getElementById('cfgNhoSub').value.trim();
+  const pct = Number(document.getElementById('cfgStarPct').value);
+  if (pct >= 50 && pct <= 100) state.settings.starThreshold = pct;
+  const newPin = document.getElementById('cfgPin').value.trim();
+  if (/^\d{4}$/.test(newPin)) state.settings.pin = newPin;
+  saveState(); renderAll(); showToast('Đã lưu cài đặt hồ sơ gia đình.');
+});
+
+document.getElementById('sendMsgBtn').addEventListener('click', () => {
+  const text = document.getElementById('msgText').value.trim();
+  if (!text) { showToast('Hãy nhập nội dung lời nhắn.'); return; }
+  state.messages.push({
+    id: 'm_' + Date.now(),
+    target: document.getElementById('msgTarget').value,
+    text,
+    date: fmtVN(new Date()),
+    read: false
+  });
+  document.getElementById('msgText').value = '';
+  saveState(); renderHeader(); showToast('Đã gửi vào Hộp thư!');
+});
+
+document.getElementById('editMemberSel').addEventListener('change', renderTemplateEditor);
+document.getElementById('editDaySel').addEventListener('change', renderTemplateEditor);
+document.getElementById('addTemplateRowBtn').addEventListener('click', () => {
+  const m = document.getElementById('editMemberSel').value;
+  const d = Number(document.getElementById('editDaySel').value);
+  state.templates[m][d].push({ id: 'custom_' + Date.now(), time: '18:00–18:30', title: 'Công việc mới', c: m });
+  saveState(); renderTemplateEditor();
+});
+document.getElementById('resetDefaultSchedBtn').addEventListener('click', () => {
+  if (!confirm('Khôi phục toàn bộ khung giờ mẫu về đúng file PDF Thời gian biểu gia đình ban đầu?')) return;
+  state.templates = clone(DEFAULT_TEMPLATES);
+  saveState(); renderAll(); showToast('Đã khôi phục thời gian biểu gốc.');
+});
+
+document.getElementById('backupJsonBtn').addEventListener('click', async () => {
+  const payload = { format: 'tgb-giadinh-pro', version: 1, exportedAt: new Date().toISOString(), state };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+  await shareOrDownload(blob, `Sao_luu_gia_dinh_${dateKey(new Date())}.json`, 'application/json', 'Sao lưu Thời gian biểu gia đình');
+});
+document.getElementById('restoreJsonInput').addEventListener('change', async e => {
+  const f = e.target.files?.[0]; if (!f) return;
+  try {
+    const obj = JSON.parse(await f.text());
+    if (obj.format !== 'tgb-giadinh-pro' || !obj.state) throw Error('File không đúng định dạng sao lưu.');
+    if (!confirm('Khôi phục dữ liệu từ file sao lưu này? Dữ liệu hiện tại trên máy sẽ được thay thế.')) return;
+    state = obj.state;
+    saveState(); applyVisualSettings(); renderAll();
+    showToast('Đã khôi phục toàn bộ dữ liệu gia đình thành công!');
+  } catch(err) {
+    alert('Không thể khôi phục: ' + err.message);
+  } finally { e.target.value = ''; }
+});
+
+window.addEventListener('online', () => saveState());
+window.addEventListener('offline', () => saveState());
+(function initPwa() {
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  if (isIOS && !isStandalone && localStorage.getItem('tgb_ios_hint_off') !== '1') {
+    document.getElementById('iosHint').classList.remove('hidden');
+  }
+  document.getElementById('iosHintClose').onclick = () => {
+    document.getElementById('iosHint').classList.add('hidden');
+    try { localStorage.setItem('tgb_ios_hint_off', '1'); } catch(_) {}
+  };
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {}));
+  }
+})();
+
+applyVisualSettings();
+renderAll();
+setInterval(() => { if (activeTab === 'today') renderLiveBanner(); }, 60000);
+})();
+</script>
+</body>
+</html>
